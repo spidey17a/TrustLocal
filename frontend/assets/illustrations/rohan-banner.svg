@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" fill="none">
+  <defs>
+    <linearGradient id="rbBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E2EEFE"/>
+      <stop offset="100%" stop-color="#C7DEFA"/>
+    </linearGradient>
+    <linearGradient id="rbSkin" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FCD3B0"/>
+      <stop offset="100%" stop-color="#EAA676"/>
+    </linearGradient>
+    <linearGradient id="rbCap" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E65D5"/>
+      <stop offset="100%" stop-color="#1244A0"/>
+    </linearGradient>
+    <linearGradient id="rbShirt" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E6DEB"/>
+      <stop offset="100%" stop-color="#0E45AA"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background wall and plumbing pipes at work -->
+  <rect width="400" height="220" fill="url(#rbBg)"/>
+
+  <!-- Modern bathroom/kitchen pipes in background -->
+  <line x1="80" y1="0" x2="80" y2="220" stroke="#93C5FD" stroke-width="16" opacity="0.5"/>
+  <line x1="130" y1="0" x2="130" y2="220" stroke="#CBD5E1" stroke-width="12" opacity="0.4"/>
+  <path d="M80 70 L280 70" stroke="#93C5FD" stroke-width="14" opacity="0.4"/>
+  <path d="M130 140 L340 140" stroke="#CBD5E1" stroke-width="10" opacity="0.3"/>
+
+  <!-- Serviceman Rohan at work (Center-right) -->
+  <g id="rohanHero" transform="translate(40, 10)">
+    <!-- Body -->
+    <path d="M120 210 C120 150, 140 135, 175 133 C185 132, 205 132, 215 133 C250 135, 270 150, 270 210 Z" fill="url(#rbShirt)"/>
+    <path d="M175 133 L195 158 L188 166 L168 141 Z" fill="#2E7BF0"/>
+    <path d="M215 133 L195 158 L202 166 L222 141 Z" fill="#1C5BBD"/>
+
+    <!-- Neck & Face -->
+    <rect x="184" y="112" width="22" height="24" rx="4" fill="#E89B6A"/>
+    <ellipse cx="166" cy="95" rx="6" ry="9" fill="#EAA676"/>
+    <ellipse cx="224" cy="95" rx="6" ry="9" fill="#EAA676"/>
+    <ellipse cx="195" cy="93" rx="31" ry="34" fill="url(#rbSkin)"/>
+
+    <!-- Hair sideburns -->
+    <path d="M166 85 C166 95, 171 100, 173 100 L173 82 Z" fill="#242124"/>
+    <path d="M224 85 C224 95, 219 100, 217 100 L217 82 Z" fill="#242124"/>
+
+    <!-- Eyebrows -->
+    <path d="M176 81 Q183 77 189 80" stroke="#242124" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M201 80 Q207 77 214 81" stroke="#242124" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Eyes -->
+    <ellipse cx="182" cy="89" rx="4.5" ry="5" fill="#242124"/>
+    <ellipse cx="208" cy="89" rx="4.5" ry="5" fill="#242124"/>
+    <circle cx="184" cy="87" r="1.5" fill="#FFFFFF"/>
+    <circle cx="210" cy="87" r="1.5" fill="#FFFFFF"/>
+
+    <!-- Smile -->
+    <path d="M183 105 Q195 119 207 105" fill="#751A18" stroke="#D27E4B" stroke-width="1"/>
+    <path d="M186 106 Q195 112 204 106" fill="#FFFFFF"/>
+    <ellipse cx="175" cy="99" rx="6" ry="3.5" fill="#F4837D" opacity="0.45"/>
+    <ellipse cx="215" cy="99" rx="6" ry="3.5" fill="#F4837D" opacity="0.45"/>
+
+    <!-- Cap -->
+    <path d="M166 79 C166 51, 180 39, 195 39 C210 39, 224 51, 224 79 Z" fill="url(#rbCap)"/>
+    <path d="M160 75 C172 83, 218 83, 230 75 C232 72, 218 69, 195 69 C172 69, 158 72, 160 75 Z" fill="#1244A0"/>
+    <circle cx="195" cy="57" r="7" fill="#FFFFFF"/>
+    <path d="M192 57 L194 60 L199 54" stroke="#1E6DEB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" fill="none">
+  <defs>
+    <!-- Map styles -->
+    <linearGradient id="mapBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <filter id="mapShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+
+  <!-- Base map terrain -->
+  <rect width="360" height="200" fill="#EBF2F7"/>
+
+  <!-- Green Park Areas -->
+  <path d="M20 15 C45 10, 75 25, 90 45 C80 65, 40 70, 15 50 Z" fill="#DCFCE7"/>
+  <path d="M260 120 C290 105, 345 115, 355 145 C345 180, 290 190, 255 165 Z" fill="#DCFCE7"/>
+  <path d="M190 20 C220 10, 250 20, 260 40 C240 55, 195 50, 190 20 Z" fill="#DCFCE7" opacity="0.7"/>
+
+  <!-- River / Water canal -->
+  <path d="M0 160 C80 150, 140 180, 200 170 C270 160, 310 190, 360 185 L360 200 L0 200 Z" fill="#BAE6FD" opacity="0.6"/>
+
+  <!-- Road Network -->
+  <!-- Secondary Roads -->
+  <path d="M0 70 L360 70" stroke="#FFFFFF" stroke-width="8"/>
+  <path d="M0 130 L360 130" stroke="#FFFFFF" stroke-width="8"/>
+  <path d="M90 0 L90 200" stroke="#FFFFFF" stroke-width="8"/>
+  <path d="M200 0 L200 200" stroke="#FFFFFF" stroke-width="8"/>
+  <path d="M290 0 L290 200" stroke="#FFFFFF" stroke-width="8"/>
+
+  <!-- Diagonal Avenue -->
+  <path d="M30 0 L320 200" stroke="#FFFFFF" stroke-width="12"/>
+  <path d="M30 0 L320 200" stroke="#FEF08A" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Minor connecting streets -->
+  <path d="M90 40 L200 40" stroke="#FFFFFF" stroke-width="5"/>
+  <path d="M200 100 L290 100" stroke="#FFFFFF" stroke-width="5"/>
+  <path d="M90 160 L200 160" stroke="#FFFFFF" stroke-width="5"/>
+
+  <!-- Blue Animated Navigation Route -->
+  <!-- Outer glow -->
+  <path d="M230 75 L180 90 L140 135 L85 140" stroke="#93C5FD" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+  <!-- Main Blue Route -->
+  <path d="M230 75 L180 90 L140 135 L85 140" stroke="#2563EB" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Animated Direction Dots along the path -->
+  <circle cx="205" cy="82" r="2" fill="#FFFFFF"/>
+  <circle cx="160" cy="112" r="2" fill="#FFFFFF"/>
+  <circle cx="112" cy="138" r="2" fill="#FFFFFF"/>
+
+  <!-- Destination: Customer Home Pin (Red marker at 85, 140) -->
+  <g transform="translate(85, 140)" filter="url(#mapShadow)">
+    <circle cx="0" cy="0" r="14" fill="#EF4444"/>
+    <circle cx="0" cy="0" r="18" fill="#EF4444" opacity="0.25"/>
+    <!-- House icon in pin -->
+    <path d="M-5 2 L-5 -3 L0 -7 L5 -3 L5 2 Z" fill="#FFFFFF"/>
+    <rect x="-1.5" y="-1" width="3" height="3" fill="#EF4444"/>
+  </g>
+
+  <!-- Origin: Partner Location Pin with Rohan's avatar (At 230, 75) -->
+  <g transform="translate(230, 75)" filter="url(#mapShadow)">
+    <!-- Pulse ring -->
+    <circle cx="0" cy="0" r="20" fill="#3B82F6" opacity="0.2"/>
+    <!-- Avatar circle -->
+    <circle cx="0" cy="0" r="15" fill="#2563EB" stroke="#FFFFFF" stroke-width="2.5"/>
+    <!-- Plumber face in pin -->
+    <circle cx="0" cy="-2" r="6" fill="#FCD3B0"/>
+    <path d="M-5 -4 C-5 -9, 0 -11, 5 -4 Z" fill="#1E40AF"/>
+    <path d="M-7 8 C-7 4, -4 2, 0 2 C4 2, 7 4, 7 8 Z" fill="#1D4ED8"/>
+
+    <!-- "5 min away" Tooltip Pill Badge -->
+    <g transform="translate(20, -10)">
+      <rect x="0" y="-12" width="68" height="22" rx="11" fill="#2563EB"/>
+      <polygon points="-4,0 0,-4 0,4" fill="#2563EB"/>
+      <text x="10" y="3" font-family="'DM Sans', -apple-system, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">5 min away</text>
+    </g>
+  </g>
+</svg>

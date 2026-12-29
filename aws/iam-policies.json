@@ -1,0 +1,19 @@
+{
+  "note": "Examples of permissions to adapt for each Lambda execution role. Scope resources to your own table and SNS topic ARN; do not use these examples as a shared role for all functions.",
+  "booking_lambda_permissions": [
+    "dynamodb:PutItem on the TrustLocalBookings table"
+  ],
+  "reminder_lambda_permissions": [
+    "dynamodb:Scan on the TrustLocalBookings table",
+    "dynamodb:UpdateItem on the TrustLocalBookings table",
+    "sns:Publish on the specific TrustLocal SNS topic"
+  ],
+  "analytics_lambda_permissions": [
+    "dynamodb:Scan on the TrustLocalBookings table",
+    "sns:Publish on the specific TrustLocal SNS topic"
+  ],
+  "scheduler_execution_role": [
+    "lambda:InvokeFunction on TrustLocalReminderLambda",
+    "lambda:InvokeFunction on TrustLocalAnalyticsLambda"
+  ]
+}

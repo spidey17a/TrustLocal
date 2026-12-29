@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
+  <defs>
+    <linearGradient id="rSkin" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FCD3B0"/>
+      <stop offset="100%" stop-color="#EAA676"/>
+    </linearGradient>
+    <linearGradient id="rCap" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E65D5"/>
+      <stop offset="100%" stop-color="#1244A0"/>
+    </linearGradient>
+    <linearGradient id="rShirt" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E6DEB"/>
+      <stop offset="100%" stop-color="#0E45AA"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background circle -->
+  <circle cx="40" cy="40" r="40" fill="#E8F1FC"/>
+
+  <!-- Body -->
+  <path d="M14 80 C14 62, 22 54, 40 53 C58 54, 66 62, 66 80 Z" fill="url(#rShirt)"/>
+  <path d="M34 53 L40 62 L46 53 Z" fill="#2E7BF0"/>
+
+  <!-- Neck & Face -->
+  <rect x="35" y="44" width="10" height="11" rx="2" fill="#E89B6A"/>
+  <ellipse cx="27" cy="36" rx="3" ry="5" fill="#EAA676"/>
+  <ellipse cx="53" cy="36" rx="3" ry="5" fill="#EAA676"/>
+  <ellipse cx="40" cy="35" rx="15" ry="16" fill="url(#rSkin)"/>
+
+  <!-- Hair / Sideburns -->
+  <path d="M27 32 C27 36, 29 39, 30 39 L30 30 Z" fill="#242124"/>
+  <path d="M53 32 C53 36, 51 39, 50 39 L50 30 Z" fill="#242124"/>
+
+  <!-- Eyes -->
+  <ellipse cx="34" cy="34" rx="2.2" ry="2.4" fill="#242124"/>
+  <ellipse cx="46" cy="34" rx="2.2" ry="2.4" fill="#242124"/>
+  <circle cx="35" cy="33" r="0.7" fill="#FFFFFF"/>
+  <circle cx="47" cy="33" r="0.7" fill="#FFFFFF"/>
+
+  <!-- Smile -->
+  <path d="M34 42 Q40 48 46 42" fill="#751A18" stroke="#D27E4B" stroke-width="0.5"/>
+  <path d="M36 43 Q40 46 44 43" fill="#FFFFFF"/>
+  <ellipse cx="30" cy="38" rx="2.5" ry="1.5" fill="#F4837D" opacity="0.4"/>
+  <ellipse cx="50" cy="38" rx="2.5" ry="1.5" fill="#F4837D" opacity="0.4"/>
+
+  <!-- Cap -->
+  <path d="M27 28 C27 13, 33 8, 40 8 C47 8, 53 13, 53 28 Z" fill="url(#rCap)"/>
+  <path d="M24 27 C30 31, 50 31, 56 27 C57 25, 50 24, 40 24 C30 24, 23 25, 24 27 Z" fill="#1244A0"/>
+  <circle cx="40" cy="17" r="3" fill="#FFFFFF"/>
+  <path d="M38 17 L39 18 L42 15" stroke="#1E6DEB" stroke-width="0.9" stroke-linecap="round"/>
+</svg>

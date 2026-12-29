@@ -1,0 +1,596 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'TrustLocal Serverless Architecture: EventBridge + Lambda + SNS + DynamoDB + API Gateway'
+
+Parameters:
+  AdminEmail:
+    Type: String
+    Default: ''
+    Description: 'Optional: Email address to subscribe to Amazon SNS for instant booking notifications, reminders, and daily analytics reports.'
+  EnvironmentName:
+    Type: String
+    Default: 'prod'
+    Description: 'Deployment environment identifier (e.g. dev, test, prod)'
+
+Conditions:
+  HasAdminEmail: !Not [!Equals [!Ref AdminEmail, '']]
+
+Resources:
+  # =========================================================================
+  # 1. AMAZON DYNAMODB TABLE
+  # =========================================================================
+  TrustLocalBookingsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub 'TrustLocalBookings-${EnvironmentName}'
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: bookingId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: bookingId
+          KeyType: HASH
+      Tags:
+        - Key: Project
+          Value: TrustLocal
+        - Key: ManagedBy
+          Value: CloudFormation
+
+  # =========================================================================
+  # 2. AMAZON SNS TOPIC & SUBSCRIPTIONS
+  # =========================================================================
+  TrustLocalNotificationTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: !Sub 'TrustLocalNotifications-${EnvironmentName}'
+      DisplayName: 'TrustLocal Alerts'
+      Tags:
+        - Key: Project
+          Value: TrustLocal
+
+  TrustLocalEmailSubscription:
+    Type: AWS::SNS::Subscription
+    Condition: HasAdminEmail
+    Properties:
+      TopicArn: !Ref TrustLocalNotificationTopic
+      Protocol: email
+      Endpoint: !Ref AdminEmail
+
+  TrustLocalSnsTopicPolicy:
+    Type: AWS::SNS::TopicPolicy
+    Properties:
+      Topics:
+        - !Ref TrustLocalNotificationTopic
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: AllowEventBridgeToPublish
+            Effect: Allow
+            Principal:
+              Service: events.amazonaws.com
+            Action: 'sns:Publish'
+            Resource: !Ref TrustLocalNotificationTopic
+
+  # =========================================================================
+  # 3. AMAZON EVENTBRIDGE CUSTOM EVENT BUS
+  # =========================================================================
+  TrustLocalEventBus:
+    Type: AWS::Events::EventBus
+    Properties:
+      Name: !Sub 'TrustLocalEventBus-${EnvironmentName}'
+      Tags:
+        - Key: Project
+          Value: TrustLocal
+
+  # EventBridge Rule: Filter BookingCreated events and send directly to SNS
+  TrustLocalBookingCreatedRule:
+    Type: AWS::Events::Rule
+    Properties:
+      Name: !Sub 'TrustLocalBookingCreatedRule-${EnvironmentName}'
+      Description: 'Routes new TrustLocal booking creation events to Amazon SNS'
+      EventBusName: !Ref TrustLocalEventBus
+      EventPattern:
+        source:
+          - 'trustlocal.app'
+        detail-type:
+          - 'BookingCreated'
+      Targets:
+        - Id: 'SnsBookingNotificationTarget'
+          Arn: !Ref TrustLocalNotificationTopic
+
+  # =========================================================================
+  # 4. IAM ROLES FOR AWS LAMBDA FUNCTIONS
+  # =========================================================================
+  TrustLocalBookingLambdaRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub 'TrustLocalBookingLambdaRole-${EnvironmentName}'
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: 'sts:AssumeRole'
+      ManagedPolicyArns:
+        - 'arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole'
+      Policies:
+        - PolicyName: TrustLocalBookingAccess
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - 'dynamodb:PutItem'
+                  - 'dynamodb:GetItem'
+                  - 'dynamodb:Scan'
+                  - 'dynamodb:Query'
+                Resource: !GetAtt TrustLocalBookingsTable.Arn
+              - Effect: Allow
+                Action:
+                  - 'events:PutEvents'
+                Resource: !GetAtt TrustLocalEventBus.Arn
+              - Effect: Allow
+                Action:
+                  - 'sns:Publish'
+                Resource: !Ref TrustLocalNotificationTopic
+
+  TrustLocalReminderLambdaRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub 'TrustLocalReminderLambdaRole-${EnvironmentName}'
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: 'sts:AssumeRole'
+      ManagedPolicyArns:
+        - 'arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole'
+      Policies:
+        - PolicyName: TrustLocalReminderAccess
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - 'dynamodb:Scan'
+                  - 'dynamodb:UpdateItem'
+                Resource: !GetAtt TrustLocalBookingsTable.Arn
+              - Effect: Allow
+                Action:
+                  - 'events:PutEvents'
+                Resource: !GetAtt TrustLocalEventBus.Arn
+              - Effect: Allow
+                Action:
+                  - 'sns:Publish'
+                Resource: !Ref TrustLocalNotificationTopic
+
+  TrustLocalAnalyticsLambdaRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub 'TrustLocalAnalyticsLambdaRole-${EnvironmentName}'
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: 'sts:AssumeRole'
+      ManagedPolicyArns:
+        - 'arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole'
+      Policies:
+        - PolicyName: TrustLocalAnalyticsAccess
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - 'dynamodb:Scan'
+                Resource: !GetAtt TrustLocalBookingsTable.Arn
+              - Effect: Allow
+                Action:
+                  - 'events:PutEvents'
+                Resource: !GetAtt TrustLocalEventBus.Arn
+              - Effect: Allow
+                Action:
+                  - 'sns:Publish'
+                Resource: !Ref TrustLocalNotificationTopic
+
+  # =========================================================================
+  # 5. AWS LAMBDA FUNCTIONS
+  # =========================================================================
+  # 5A. Booking Lambda Function (API Handler)
+  TrustLocalBookingFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub 'TrustLocalBookingFunction-${EnvironmentName}'
+      Runtime: python3.11
+      Handler: index.lambda_handler
+      Timeout: 15
+      MemorySize: 256
+      Role: !GetAtt TrustLocalBookingLambdaRole.Arn
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref TrustLocalBookingsTable
+          EVENT_BUS_NAME: !Ref TrustLocalEventBus
+          SNS_TOPIC_ARN: !Ref TrustLocalNotificationTopic
+      Code:
+        ZipFile: |
+          import json, os, uuid
+          from datetime import datetime, timezone
+          import boto3
+
+          dynamodb = boto3.resource("dynamodb")
+          eventbridge = boto3.client("events")
+          sns = boto3.client("sns")
+
+          TABLE_NAME = os.environ.get("TABLE_NAME", "TrustLocalBookings")
+          EVENT_BUS_NAME = os.environ.get("EVENT_BUS_NAME", "TrustLocalEventBus")
+          SNS_TOPIC_ARN = os.environ.get("SNS_TOPIC_ARN", "")
+          table = dynamodb.Table(TABLE_NAME)
+
+          CORS_HEADERS = {
+              "Content-Type": "application/json",
+              "Access-Control-Allow-Origin": "*",
+              "Access-Control-Allow-Headers": "Content-Type,X-Amz-Date,Authorization,X-Api-Key",
+              "Access-Control-Allow-Methods": "OPTIONS,GET,POST",
+          }
+
+          def resp(code, body):
+              return {"statusCode": code, "headers": CORS_HEADERS, "body": json.dumps(body, default=str)}
+
+          def lambda_handler(event, context):
+              method = event.get("httpMethod") or event.get("requestContext", {}).get("http", {}).get("method", "POST")
+              if method == "OPTIONS":
+                  return {"statusCode": 204, "headers": CORS_HEADERS, "body": ""}
+              if method == "GET":
+                  try:
+                      res = table.scan(Limit=50)
+                      items = res.get("Items", [])
+                      items.sort(key=lambda x: x.get("createdAt", ""), reverse=True)
+                      return resp(200, {"bookings": items, "count": len(items)})
+                  except Exception as e:
+                      return resp(500, {"error": str(e)})
+
+              if method != "POST":
+                  return resp(405, {"message": "Method not allowed"})
+
+              try:
+                  raw = event.get("body") or "{}"
+                  payload = json.loads(raw) if isinstance(raw, str) else raw
+                  service = str(payload.get("service") or "General Home Service").strip()
+                  issue = str(payload.get("issue") or payload.get("problem") or "Standard Service").strip()
+                  name = str(payload.get("name") or payload.get("contactName") or "Customer").strip()
+                  phone = str(payload.get("phone") or payload.get("contactPhone") or "").strip()
+                  email = str(payload.get("email") or "customer@trustlocal.demo").strip()
+                  location = str(payload.get("location") or payload.get("address") or "Pune, Maharashtra").strip()
+                  partner = str(payload.get("partner") or "Rohan Plumbing Services").strip()
+                  when = str(payload.get("when") or "asap").strip()
+                  now_iso = datetime.now(timezone.utc).isoformat()
+                  booking_id = payload.get("id") or f"TL-{uuid.uuid4().hex[:6].upper()}"
+
+                  booking = {
+                      "bookingId": booking_id,
+                      "service": service[:80],
+                      "issue": issue[:120],
+                      "name": name[:100],
+                      "phone": phone[:30],
+                      "email": email[:150],
+                      "location": location[:200],
+                      "partner": partner[:100],
+                      "when": when[:30],
+                      "status": "PENDING",
+                      "createdAt": now_iso,
+                      "reminded": False,
+                  }
+
+                  # 1. Save to DynamoDB
+                  table.put_item(Item=booking)
+
+                  # 2. Emit to EventBridge
+                  eb_ok = False
+                  try:
+                      eb_res = eventbridge.put_events(Entries=[{
+                          "Source": "trustlocal.app",
+                          "DetailType": "BookingCreated",
+                          "Detail": json.dumps(booking),
+                          "EventBusName": EVENT_BUS_NAME
+                      }])
+                      eb_ok = eb_res.get("FailedEntryCount", 0) == 0
+                  except Exception as eb_err:
+                      print("EventBridge error:", eb_err)
+
+                  # 3. Publish to SNS
+                  sns_ok = False
+                  if SNS_TOPIC_ARN:
+                      try:
+                          sns.publish(
+                              TopicArn=SNS_TOPIC_ARN,
+                              Subject=f"TrustLocal: New {service} Booking ({booking_id})",
+                              Message=f"New Booking: {booking_id}\nService: {service} ({issue})\nCustomer: {name} ({phone})\nAddress: {location}\nPartner: {partner}\nWhen: {when}"
+                          )
+                          sns_ok = True
+                      except Exception as s_err:
+                          print("SNS error:", s_err)
+
+                  return resp(201, {
+                      "message": "Booking created successfully",
+                      "booking": booking,
+                      "awsIntegration": {"dynamodb": True, "eventbridge": eb_ok, "sns": sns_ok}
+                  })
+              except Exception as e:
+                  return resp(500, {"message": "Failed to create booking", "error": str(e)})
+
+  # 5B. Reminder Lambda Function
+  TrustLocalReminderFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub 'TrustLocalReminderFunction-${EnvironmentName}'
+      Runtime: python3.11
+      Handler: index.lambda_handler
+      Timeout: 30
+      MemorySize: 256
+      Role: !GetAtt TrustLocalReminderLambdaRole.Arn
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref TrustLocalBookingsTable
+          EVENT_BUS_NAME: !Ref TrustLocalEventBus
+          SNS_TOPIC_ARN: !Ref TrustLocalNotificationTopic
+          REMINDER_THRESHOLD_MINUTES: '15'
+      Code:
+        ZipFile: |
+          import json, os
+          from datetime import datetime, timedelta, timezone
+          import boto3
+          from boto3.dynamodb.conditions import Attr
+
+          dynamodb = boto3.resource("dynamodb")
+          sns = boto3.client("sns")
+          eventbridge = boto3.client("events")
+
+          TABLE_NAME = os.environ.get("TABLE_NAME", "TrustLocalBookings")
+          SNS_TOPIC_ARN = os.environ.get("SNS_TOPIC_ARN", "")
+          EVENT_BUS_NAME = os.environ.get("EVENT_BUS_NAME", "TrustLocalEventBus")
+          MINS = int(os.environ.get("REMINDER_THRESHOLD_MINUTES", "15"))
+          table = dynamodb.Table(TABLE_NAME)
+
+          def lambda_handler(event, context):
+              now = datetime.now(timezone.utc)
+              cutoff = (now - timedelta(minutes=MINS)).isoformat()
+              res = table.scan(
+                  FilterExpression=Attr("status").eq("PENDING") & Attr("createdAt").lte(cutoff) & (Attr("reminded").not_exists() | Attr("reminded").eq(False))
+              )
+              sent = 0
+              for item in res.get("Items", []):
+                  b_id = item.get("bookingId")
+                  if SNS_TOPIC_ARN:
+                      try:
+                          sns.publish(
+                              TopicArn=SNS_TOPIC_ARN,
+                              Subject=f"⏰ TrustLocal Reminder: Pending {item.get('service')} ({b_id})",
+                              Message=f"Pending Booking Overdue (> {MINS} mins):\nID: {b_id}\nCustomer: {item.get('name')}\nService: {item.get('service')}\nCreated: {item.get('createdAt')}"
+                          )
+                      except Exception as e:
+                          print("SNS reminder error:", e)
+                  table.update_item(
+                      Key={"bookingId": b_id},
+                      UpdateExpression="SET reminded = :t",
+                      ExpressionAttributeValues={":t": True}
+                  )
+                  try:
+                      eventbridge.put_events(Entries=[{
+                          "Source": "trustlocal.app",
+                          "DetailType": "BookingReminderSent",
+                          "Detail": json.dumps({"bookingId": b_id, "remindedAt": now.isoformat()}),
+                          "EventBusName": EVENT_BUS_NAME
+                      }])
+                  except Exception as ee:
+                      print("EB error:", ee)
+                  sent += 1
+              return {"statusCode": 200, "remindersSent": sent}
+
+  # 5C. Daily Analytics Lambda Function
+  TrustLocalAnalyticsFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub 'TrustLocalAnalyticsFunction-${EnvironmentName}'
+      Runtime: python3.11
+      Handler: index.lambda_handler
+      Timeout: 30
+      MemorySize: 256
+      Role: !GetAtt TrustLocalAnalyticsLambdaRole.Arn
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref TrustLocalBookingsTable
+          EVENT_BUS_NAME: !Ref TrustLocalEventBus
+          SNS_TOPIC_ARN: !Ref TrustLocalNotificationTopic
+      Code:
+        ZipFile: |
+          import json, os
+          from collections import Counter
+          from datetime import datetime, timezone
+          import boto3
+
+          dynamodb = boto3.resource("dynamodb")
+          sns = boto3.client("sns")
+          eventbridge = boto3.client("events")
+
+          TABLE_NAME = os.environ.get("TABLE_NAME", "TrustLocalBookings")
+          SNS_TOPIC_ARN = os.environ.get("SNS_TOPIC_ARN", "")
+          EVENT_BUS_NAME = os.environ.get("EVENT_BUS_NAME", "TrustLocalEventBus")
+          table = dynamodb.Table(TABLE_NAME)
+
+          def lambda_handler(event, context):
+              res = table.scan()
+              items = res.get("Items", [])
+              total = len(items)
+              statuses = Counter(i.get("status", "UNKNOWN") for i in items)
+              services = Counter(i.get("service", "General") for i in items)
+              now_str = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+
+              lines = [
+                  "📊 TRUSTLOCAL DAILY REPORT",
+                  f"Timestamp: {now_str}",
+                  f"Total Bookings: {total}",
+                  "",
+                  "Status Summary:",
+                  f"• Pending: {statuses.get('PENDING', 0)}",
+                  f"• On The Way / Accepted: {statuses.get('ON_THE_WAY', 0) + statuses.get('ACCEPTED', 0)}",
+                  f"• Completed: {statuses.get('COMPLETED', 0)}",
+                  "",
+                  "Top Services:",
+              ]
+              for s, c in services.most_common(5):
+                  lines.append(f"• {s}: {c}")
+
+              report = "\n".join(lines)
+              if SNS_TOPIC_ARN:
+                  try:
+                      sns.publish(TopicArn=SNS_TOPIC_ARN, Subject=f"📊 TrustLocal Daily Analytics ({total} Bookings)", Message=report)
+                  except Exception as e:
+                      print("SNS analytics error:", e)
+
+              try:
+                  eventbridge.put_events(Entries=[{
+                      "Source": "trustlocal.app",
+                      "DetailType": "DailyAnalyticsGenerated",
+                      "Detail": json.dumps({"total": total, "statuses": dict(statuses)}),
+                      "EventBusName": EVENT_BUS_NAME
+                  }])
+              except Exception as eb:
+                  print("EB analytics error:", eb)
+
+              return {"statusCode": 200, "totalBookings": total, "report": report}
+
+  # =========================================================================
+  # 6. AMAZON API GATEWAY (HTTP API v2)
+  # =========================================================================
+  TrustLocalHttpApi:
+    Type: AWS::ApiGatewayV2::Api
+    Properties:
+      Name: !Sub 'TrustLocalHttpApi-${EnvironmentName}'
+      ProtocolType: HTTP
+      Description: 'HTTP API Gateway connecting TrustLocal mobile frontend to AWS Lambda'
+      CorsConfiguration:
+        AllowOrigins:
+          - '*'
+        AllowMethods:
+          - GET
+          - POST
+          - OPTIONS
+        AllowHeaders:
+          - '*'
+        MaxAge: 300
+
+  TrustLocalHttpApiIntegration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref TrustLocalHttpApi
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !GetAtt TrustLocalBookingFunction.Arn
+      PayloadFormatVersion: '2.0'
+
+  TrustLocalHttpPostBookingsRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref TrustLocalHttpApi
+      RouteKey: 'POST /bookings'
+      Target: !Sub 'integrations/${TrustLocalHttpApiIntegration}'
+
+  TrustLocalHttpGetBookingsRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref TrustLocalHttpApi
+      RouteKey: 'GET /bookings'
+      Target: !Sub 'integrations/${TrustLocalHttpApiIntegration}'
+
+  TrustLocalHttpDefaultStage:
+    Type: AWS::ApiGatewayV2::Stage
+    Properties:
+      ApiId: !Ref TrustLocalHttpApi
+      StageName: '$default'
+      AutoDeploy: true
+
+  TrustLocalApiGatewayPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !GetAtt TrustLocalBookingFunction.Arn
+      Action: 'lambda:InvokeFunction'
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub 'arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${TrustLocalHttpApi}/*'
+
+  # =========================================================================
+  # 7. EVENTBRIDGE SCHEDULED RULES
+  # =========================================================================
+  # 7A. 5-Minute Reminder Schedule Rule
+  TrustLocalReminderScheduleRule:
+    Type: AWS::Events::Rule
+    Properties:
+      Name: !Sub 'TrustLocalReminderSchedule-${EnvironmentName}'
+      Description: 'Runs every 5 minutes to trigger the TrustLocal Reminder Lambda'
+      ScheduleExpression: 'rate(5 minutes)'
+      State: ENABLED
+      Targets:
+        - Id: 'ReminderLambdaTarget'
+          Arn: !GetAtt TrustLocalReminderFunction.Arn
+
+  TrustLocalReminderPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !GetAtt TrustLocalReminderFunction.Arn
+      Action: 'lambda:InvokeFunction'
+      Principal: events.amazonaws.com
+      SourceArn: !GetAtt TrustLocalReminderScheduleRule.Arn
+
+  # 7B. Daily Analytics Schedule Rule (Midnight UTC)
+  TrustLocalAnalyticsScheduleRule:
+    Type: AWS::Events::Rule
+    Properties:
+      Name: !Sub 'TrustLocalAnalyticsSchedule-${EnvironmentName}'
+      Description: 'Runs daily at 00:00 UTC to generate operational analytics'
+      ScheduleExpression: 'cron(0 0 * * ? *)'
+      State: ENABLED
+      Targets:
+        - Id: 'AnalyticsLambdaTarget'
+          Arn: !GetAtt TrustLocalAnalyticsFunction.Arn
+
+  TrustLocalAnalyticsPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !GetAtt TrustLocalAnalyticsFunction.Arn
+      Action: 'lambda:InvokeFunction'
+      Principal: events.amazonaws.com
+      SourceArn: !GetAtt TrustLocalAnalyticsScheduleRule.Arn
+
+# ===========================================================================
+# 8. OUTPUTS
+# ===========================================================================
+Outputs:
+  ApiEndpoint:
+    Description: 'HTTP API Gateway URL. Copy this into frontend/app.js AWS_CONFIG.apiBaseUrl'
+    Value: !GetAtt TrustLocalHttpApi.ApiEndpoint
+  BookingsTableName:
+    Description: 'DynamoDB Table Name'
+    Value: !Ref TrustLocalBookingsTable
+  SnsTopicArn:
+    Description: 'Amazon SNS Topic ARN for notifications and alerts'
+    Value: !Ref TrustLocalNotificationTopic
+  EventBusName:
+    Description: 'Amazon EventBridge Custom Event Bus Name'
+    Value: !Ref TrustLocalEventBus
+  BookingFunctionName:
+    Description: 'Booking Ingestion Lambda Function'
+    Value: !Ref TrustLocalBookingFunction
+  ReminderFunctionName:
+    Description: 'Overdue Reminder Lambda Function'
+    Value: !Ref TrustLocalReminderFunction
+  AnalyticsFunctionName:
+    Description: 'Daily Analytics Lambda Function'
+    Value: !Ref TrustLocalAnalyticsFunction
+  ReminderSchedule:
+    Description: 'EventBridge Recurring Schedule'
+    Value: 'rate(5 minutes)'
+  AnalyticsSchedule:
+    Description: 'EventBridge Daily Schedule'
+    Value: 'cron(0 0 * * ? *)'

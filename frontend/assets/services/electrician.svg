@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="elSkin" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FCD3B0"/>
+      <stop offset="100%" stop-color="#EAA676"/>
+    </linearGradient>
+    <linearGradient id="elCap" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E65D5"/>
+      <stop offset="100%" stop-color="#1244A0"/>
+    </linearGradient>
+    <linearGradient id="elShirt" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E6DEB"/>
+      <stop offset="100%" stop-color="#0E45AA"/>
+    </linearGradient>
+    <radialGradient id="bulbGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FDE047" stop-opacity="1"/>
+      <stop offset="60%" stop-color="#F59E0B" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Glowing background lightbulb rays on left -->
+  <circle cx="28" cy="46" r="14" fill="url(#bulbGlow)" opacity="0.6"/>
+  <line x1="28" y1="28" x2="28" y2="24" stroke="#F59E0B" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="16" y1="36" x2="13" y2="33" stroke="#F59E0B" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="14" y1="46" x2="10" y2="46" stroke="#F59E0B" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Character -->
+  <!-- Body/Torso -->
+  <path d="M30 100 C30 76, 40 66, 60 65 C64 64, 76 64, 80 65 C100 66, 110 76, 110 100 Z" fill="url(#elShirt)"/>
+  <path d="M60 65 L70 78 L66 82 L56 69 Z" fill="#2E7BF0"/>
+  <path d="M80 65 L70 78 L74 82 L84 69 Z" fill="#1C5BBD"/>
+
+  <!-- Arm holding glowing lightbulb -->
+  <path d="M42 76 C35 72, 28 60, 32 52 C35 48, 40 50, 44 56 C46 59, 48 70, 50 76 Z" fill="#1856BD"/>
+  <ellipse cx="33" cy="52" rx="4.5" ry="4.5" fill="url(#elSkin)"/>
+
+  <!-- Glowing Lightbulb in Hand -->
+  <g transform="translate(28, 44)">
+    <circle cx="0" cy="-6" r="7" fill="#FDE047" stroke="#F59E0B" stroke-width="1"/>
+    <path d="M-3.5 -1 L3.5 -1 L2.5 3 L-2.5 3 Z" fill="#9CA3AF"/>
+    <line x1="-2" y1="1" x2="2" y2="1" stroke="#4B5563" stroke-width="0.8"/>
+    <!-- filament -->
+    <path d="M-2 -5 L-1 -8 L1 -8 L2 -5" stroke="#D97706" stroke-width="0.8" fill="none"/>
+  </g>
+
+  <!-- Neck & Face -->
+  <rect x="64" y="55" width="12" height="12" rx="2" fill="#E89B6A"/>
+  <ellipse cx="55" cy="45" rx="3.5" ry="5.5" fill="#EAA676"/>
+  <ellipse cx="85" cy="45" rx="3.5" ry="5.5" fill="#EAA676"/>
+  <ellipse cx="70" cy="44" rx="17" ry="18" fill="url(#elSkin)"/>
+
+  <!-- Sideburns & Facial features -->
+  <path d="M55 40 C55 45, 57 48, 58 48 L58 38 Z" fill="#242124"/>
+  <path d="M85 40 C85 45, 83 48, 82 48 L82 38 Z" fill="#242124"/>
+  <!-- Eyes -->
+  <ellipse cx="63" cy="42" rx="2.4" ry="2.6" fill="#242124"/>
+  <ellipse cx="77" cy="42" rx="2.4" ry="2.6" fill="#242124"/>
+  <circle cx="64" cy="41" r="0.8" fill="#FFFFFF"/>
+  <circle cx="78" cy="41" r="0.8" fill="#FFFFFF"/>
+  <!-- Smile -->
+  <path d="M63 51 Q70 58 77 51" fill="#751A18" stroke="#D27E4B" stroke-width="0.6"/>
+  <path d="M65 52 Q70 55 75 52" fill="#FFFFFF"/>
+  <!-- Cheeks -->
+  <ellipse cx="59" cy="47" rx="3" ry="1.8" fill="#F4837D" opacity="0.4"/>
+  <ellipse cx="81" cy="47" rx="3" ry="1.8" fill="#F4837D" opacity="0.4"/>
+
+  <!-- Cap -->
+  <path d="M55 36 C55 20, 62 14, 70 14 C78 14, 85 20, 85 36 Z" fill="url(#elCap)"/>
+  <path d="M52 35 C58 39, 82 39, 88 35 C89 33, 82 32, 70 32 C58 32, 51 33, 52 35 Z" fill="#1244A0"/>
+  <circle cx="70" cy="24" r="3.5" fill="#FFFFFF"/>
+  <path d="M68 24 L69 25 L72 22" stroke="#1E6DEB" stroke-width="1" stroke-linecap="round"/>
+</svg>

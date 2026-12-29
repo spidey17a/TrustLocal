@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="drainGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#93C5FD"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sink bottom flange -->
+  <rect x="22" y="10" width="20" height="4" rx="2" fill="#1D4ED8"/>
+
+  <!-- P-trap / S-trap Drain Pipe -->
+  <path d="M32 14 L32 26 C32 32, 22 32, 22 38 C22 46, 36 46, 36 38 L36 32" stroke="url(#drainGrad)" stroke-width="6" stroke-linecap="round"/>
+  <!-- Discharge pipe to wall -->
+  <path d="M36 34 L52 34" stroke="url(#drainGrad)" stroke-width="6" stroke-linecap="round"/>
+  <rect x="50" y="30" width="4" height="8" rx="1.5" fill="#1D4ED8"/>
+
+  <!-- Clean bubbles / sparkle -->
+  <circle cx="18" cy="24" r="2.5" fill="#38BDF8"/>
+  <circle cx="28" cy="48" r="1.8" fill="#60A5FA"/>
+  <path d="M14 16 L16 12 L18 16 L22 18 L18 20 L16 24 L14 20 L10 18 Z" fill="#FBBF24" opacity="0.8"/>
+</svg>

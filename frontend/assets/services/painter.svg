@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="ptSkin" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FCD3B0"/>
+      <stop offset="100%" stop-color="#EAA676"/>
+    </linearGradient>
+    <linearGradient id="paintColor" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Body in Painter Overalls -->
+  <path d="M25 100 C25 76, 35 66, 55 65 C59 64, 71 64, 75 65 C95 66, 105 76, 105 100 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <!-- Overalls straps -->
+  <rect x="42" y="65" width="6" height="35" fill="#3B82F6"/>
+  <rect x="68" y="65" width="6" height="35" fill="#3B82F6"/>
+  <!-- Paint splash on overalls -->
+  <circle cx="58" cy="82" r="3" fill="#F59E0B" opacity="0.8"/>
+  <circle cx="62" cy="85" r="1.5" fill="#F59E0B" opacity="0.8"/>
+
+  <!-- Paint Roller in hand on left -->
+  <g transform="translate(18, 30)">
+    <!-- Roller cylinder -->
+    <rect x="0" y="0" width="16" height="7" rx="2" fill="url(#paintColor)"/>
+    <!-- Wire frame -->
+    <path d="M16 3.5 L20 3.5 L20 18 L16 18 L16 26" stroke="#64748B" stroke-width="1.2" fill="none"/>
+    <!-- Handle -->
+    <rect x="14" y="24" width="4" height="12" rx="1.5" fill="#EF4444"/>
+    <!-- Paint drip -->
+    <circle cx="8" cy="11" r="1.2" fill="#F59E0B"/>
+  </g>
+  <ellipse cx="32" cy="56" rx="4" ry="4" fill="url(#ptSkin)"/>
+
+  <!-- Neck & Face -->
+  <rect x="54" y="55" width="12" height="12" rx="2" fill="#E89B6A"/>
+  <ellipse cx="45" cy="45" rx="3.5" ry="5.5" fill="#EAA676"/>
+  <ellipse cx="75" cy="45" rx="3.5" ry="5.5" fill="#EAA676"/>
+  <ellipse cx="60" cy="44" rx="17" ry="18" fill="url(#ptSkin)"/>
+
+  <!-- Features -->
+  <path d="M45 40 C45 45, 47 48, 48 48 L48 38 Z" fill="#242124"/>
+  <path d="M75 40 C75 45, 73 48, 72 48 L72 38 Z" fill="#242124"/>
+  <ellipse cx="53" cy="42" rx="2.4" ry="2.6" fill="#242124"/>
+  <ellipse cx="67" cy="42" rx="2.4" ry="2.6" fill="#242124"/>
+  <circle cx="54" cy="41" r="0.8" fill="#FFFFFF"/>
+  <circle cx="68" cy="41" r="0.8" fill="#FFFFFF"/>
+  <path d="M53 51 Q60 58 67 51" fill="#751A18" stroke="#D27E4B" stroke-width="0.6"/>
+  <path d="M55 52 Q60 55 65 52" fill="#FFFFFF"/>
+  <ellipse cx="49" cy="47" rx="3" ry="1.8" fill="#F4837D" opacity="0.4"/>
+  <ellipse cx="71" cy="47" rx="3" ry="1.8" fill="#F4837D" opacity="0.4"/>
+
+  <!-- Painter Hat -->
+  <path d="M45 36 C45 20, 52 14, 60 14 C68 14, 75 20, 75 36 Z" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <path d="M42 35 C48 39, 72 39, 78 35 C79 33, 72 32, 60 32 C48 32, 41 33, 42 35 Z" fill="#F1F5F9"/>
+</svg>

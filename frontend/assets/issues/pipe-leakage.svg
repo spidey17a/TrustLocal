@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="pipeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#93C5FD"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Horizontal & Vertical L-pipe -->
+  <!-- Horizontal section -->
+  <rect x="8" y="32" width="26" height="12" rx="2" fill="url(#pipeGrad)"/>
+  <rect x="6" y="30" width="5" height="16" rx="2" fill="#1D4ED8"/>
+
+  <!-- Pipe Joint elbow -->
+  <path d="M30 32 L34 32 C41 32, 46 37, 46 44 L46 54 L34 54 L34 44 C34 42, 32 40, 30 40 Z" fill="url(#pipeGrad)"/>
+  <rect x="32" y="52" width="16" height="5" rx="2" fill="#1D4ED8"/>
+
+  <!-- Water leakage spray bursts from joint -->
+  <path d="M42 36 C47 32, 53 30, 56 31" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+  <path d="M44 32 C50 26, 56 25, 59 27" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="58" cy="22" r="2" fill="#38BDF8"/>
+  <circle cx="52" cy="18" r="1.5" fill="#60A5FA"/>
+  <circle cx="48" cy="25" r="1.8" fill="#38BDF8"/>
+</svg>

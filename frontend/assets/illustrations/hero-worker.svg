@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 240" fill="none">
+  <defs>
+    <!-- Background house gradients -->
+    <linearGradient id="hwHouseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFDFC4"/>
+      <stop offset="100%" stop-color="#F7C8A4"/>
+    </linearGradient>
+    <linearGradient id="hwRoofGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E5734A"/>
+      <stop offset="100%" stop-color="#C8522A"/>
+    </linearGradient>
+    <!-- Character gradients -->
+    <linearGradient id="hwSkinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FCD3B0"/>
+      <stop offset="100%" stop-color="#EAA676"/>
+    </linearGradient>
+    <linearGradient id="hwCapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E65D5"/>
+      <stop offset="100%" stop-color="#1244A0"/>
+    </linearGradient>
+    <linearGradient id="hwShirtGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E6DEB"/>
+      <stop offset="100%" stop-color="#0E45AA"/>
+    </linearGradient>
+    <filter id="hwDropShadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0a2559" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Decorative background elements -->
+  <circle cx="190" cy="120" r="85" fill="#EBF3FE" opacity="0.8"/>
+  <circle cx="95" cy="50" r="6" fill="#F4A261" opacity="0.6"/>
+  <circle cx="250" cy="70" r="4" fill="#3B82F6" opacity="0.5"/>
+  <path d="M75 100 L79 92 L87 96 L79 100 L75 108 L71 100 L63 96 L71 92 Z" fill="#F59E0B" opacity="0.8"/>
+  <path d="M235 45 L237 40 L242 42 L237 45 L235 50 L233 45 L228 42 L233 40 Z" fill="#3B82F6" opacity="0.7"/>
+
+  <!-- Stylized House in background -->
+  <g id="hwHouse" opacity="0.95">
+    <!-- Main House Body -->
+    <rect x="75" y="105" width="85" height="90" rx="6" fill="url(#hwHouseGrad)" stroke="#E0A780" stroke-width="2"/>
+    <!-- Triangular Roof -->
+    <polygon points="117,55 58,110 176,110" fill="url(#hwRoofGrad)"/>
+    <polygon points="117,58 64,107 170,107" fill="#F0825B" opacity="0.4"/>
+    <!-- Chimney -->
+    <rect x="140" y="65" width="16" height="26" rx="2" fill="#C8522A"/>
+    <rect x="137" y="62" width="22" height="6" rx="2" fill="#E5734A"/>
+    <!-- Cute Windows -->
+    <rect x="88" y="122" width="24" height="26" rx="4" fill="#FFFFFF" stroke="#8DC3F8" stroke-width="2"/>
+    <line x1="100" y1="122" x2="100" y2="148" stroke="#8DC3F8" stroke-width="1.5"/>
+    <line x1="88" y1="135" x2="112" y2="135" stroke="#8DC3F8" stroke-width="1.5"/>
+    <!-- Door -->
+    <rect x="124" y="142" width="24" height="53" rx="4" fill="#6B4226"/>
+    <circle cx="142" cy="168" r="2.5" fill="#FCD34D"/>
+    <!-- Soft bushes -->
+    <circle cx="68" cy="190" r="14" fill="#68C380"/>
+    <circle cx="78" cy="192" r="10" fill="#4AAE63"/>
+  </g>
+
+  <!-- Service Worker Character (Right foreground) -->
+  <g id="hwWorker" filter="url(#hwDropShadow)">
+    <!-- Shoulders & Upper Body -->
+    <path d="M125 240 C125 185, 145 168, 175 165 C185 164, 205 164, 215 165 C245 168, 265 185, 265 240 Z" fill="url(#hwShirtGrad)"/>
+
+    <!-- Polo Collar -->
+    <path d="M175 165 L195 190 L188 198 L168 174 Z" fill="#2E7BF0"/>
+    <path d="M215 165 L195 190 L202 198 L222 174 Z" fill="#1C5BBD"/>
+    <!-- Buttons placket -->
+    <rect x="192" y="188" width="6" height="32" rx="2" fill="#1244A0"/>
+    <circle cx="195" cy="196" r="1.5" fill="#FFFFFF"/>
+    <circle cx="195" cy="207" r="1.5" fill="#FFFFFF"/>
+
+    <!-- TrustLocal Logo Badge on Chest -->
+    <rect x="220" y="195" width="22" height="15" rx="3" fill="#FFFFFF" opacity="0.9"/>
+    <path d="M224 204 L227 207 L236 199" stroke="#1E6DEB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Arms Crossed in Front -->
+    <!-- Left Forearm (viewer's right) -->
+    <path d="M142 215 C150 200, 185 198, 218 206 C225 208, 228 218, 222 225 C210 238, 175 238, 146 230 Z" fill="#1856BD"/>
+    <!-- Right Arm & Hand resting -->
+    <path d="M248 214 C240 202, 210 202, 180 208 C172 210, 170 220, 175 226 C186 237, 218 238, 246 228 Z" fill="#1B60D4"/>
+    <!-- Hands & Skin exposed -->
+    <ellipse cx="168" cy="218" rx="11" ry="8" fill="url(#hwSkinGrad)"/>
+    <ellipse cx="225" cy="216" rx="11" ry="8" fill="url(#hwSkinGrad)"/>
+
+    <!-- Neck -->
+    <rect x="184" y="145" width="22" height="24" rx="4" fill="#E89B6A"/>
+    <!-- Neck shadow under chin -->
+    <path d="M184 148 C190 155, 200 155, 206 148 L206 156 C198 162, 192 162, 184 156 Z" fill="#D27E4B" opacity="0.6"/>
+
+    <!-- Ears -->
+    <ellipse cx="166" cy="128" rx="6" ry="9" fill="#EAA676"/>
+    <ellipse cx="167" cy="128" rx="3.5" ry="5.5" fill="#D27E4B"/>
+    <ellipse cx="224" cy="128" rx="6" ry="9" fill="#EAA676"/>
+    <ellipse cx="223" cy="128" rx="3.5" ry="5.5" fill="#D27E4B"/>
+
+    <!-- Head / Face -->
+    <ellipse cx="195" cy="126" rx="31" ry="34" fill="url(#hwSkinGrad)"/>
+
+    <!-- Hair sideburns and temples -->
+    <path d="M166 118 C166 128, 171 133, 173 133 L173 115 Z" fill="#242124"/>
+    <path d="M224 118 C224 128, 219 133, 217 133 L217 115 Z" fill="#242124"/>
+
+    <!-- Friendly Eyebrows -->
+    <path d="M176 114 Q183 110 189 113" stroke="#242124" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M201 113 Q207 110 214 114" stroke="#242124" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Big Warm Eyes -->
+    <ellipse cx="182" cy="122" rx="4.5" ry="5" fill="#242124"/>
+    <ellipse cx="208" cy="122" rx="4.5" ry="5" fill="#242124"/>
+    <circle cx="184" cy="120" r="1.5" fill="#FFFFFF"/>
+    <circle cx="210" cy="120" r="1.5" fill="#FFFFFF"/>
+
+    <!-- Friendly Nose -->
+    <path d="M194 122 Q197 131 192 133 Q196 135 199 133" stroke="#D27E4B" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+    <!-- Cheerful Smile with Teeth -->
+    <path d="M183 138 Q195 152 207 138" fill="#751A18" stroke="#D27E4B" stroke-width="1"/>
+    <path d="M186 139 Q195 145 204 139" fill="#FFFFFF"/>
+
+    <!-- Cheeks (Warm blush) -->
+    <ellipse cx="175" cy="132" rx="6" ry="3.5" fill="#F4837D" opacity="0.45"/>
+    <ellipse cx="215" cy="132" rx="6" ry="3.5" fill="#F4837D" opacity="0.45"/>
+
+    <!-- Blue Cap / Hat -->
+    <!-- Cap Crown -->
+    <path d="M166 112 C166 84, 180 72, 195 72 C210 72, 224 84, 224 112 Z" fill="url(#hwCapGrad)"/>
+    <!-- Cap Visor / Brim angled forward -->
+    <path d="M160 108 C172 116, 218 116, 230 108 C232 105, 218 102, 195 102 C172 102, 158 105, 160 108 Z" fill="#1244A0"/>
+    <path d="M163 108 C173 114, 217 114, 227 108" stroke="#3B82F6" stroke-width="1.5" fill="none"/>
+    <!-- TrustLocal shield icon on Cap -->
+    <circle cx="195" cy="90" r="7" fill="#FFFFFF"/>
+    <path d="M192 90 L194 93 L199 87" stroke="#1E6DEB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

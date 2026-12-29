@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#1860E8">
+  <title>TrustLocal — Local Experts. At Your Service.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261014">
+</head>
+<body>
+
+<!-- Prototype Quick Screen Switcher -->
+<header class="prototype-bar" id="prototypeBar">
+  <div class="prototype-bar-inner">
+    <span class="prototype-title"><strong>TrustLocal</strong> Prototype Flow:</span>
+    <div class="prototype-chips">
+      <button class="proto-btn active" data-screen="homeScreen">1. Home</button>
+      <button class="proto-btn" data-screen="categoryScreen">2. Category</button>
+      <button class="proto-btn" data-screen="nearbyScreen">3. Nearby</button>
+      <button class="proto-btn" data-screen="partnerProfileScreen">4. Partner</button>
+      <button class="proto-btn" data-screen="bookingStep1Screen">5. Step 1 (Details)</button>
+      <button class="proto-btn" data-screen="bookingStep2Screen">6. Step 2 (Schedule)</button>
+      <button class="proto-btn" data-screen="bookingStep3Screen">7. Step 3 (Confirm)</button>
+      <button class="proto-btn" data-screen="trackingScreen">8. Tracking</button>
+      <button class="proto-btn" data-screen="partnerAppScreen">9. Partner App</button>
+    </div>
+  </div>
+</header>
+
+<div class="device-frame">
+  <!-- Mobile Status Bar (9:41, Cellular, Wifi, Battery) -->
+  <div class="status-bar" id="statusBar">
+    <span class="status-time">9:41</span>
+    <div class="status-notch"></div>
+    <div class="status-icons">
+      <!-- Signal bars -->
+      <svg class="status-icon" width="17" height="11" viewBox="0 0 17 11" fill="currentColor">
+        <rect x="0" y="8" width="3" height="3" rx="0.5"/>
+        <rect x="4.5" y="5.5" width="3" height="5.5" rx="0.5"/>
+        <rect x="9" y="3" width="3" height="8" rx="0.5"/>
+        <rect x="13.5" y="0" width="3" height="11" rx="0.5"/>
+      </svg>
+      <!-- Wifi -->
+      <svg class="status-icon" width="16" height="12" viewBox="0 0 16 12" fill="currentColor">
+        <path d="M8 9.5C8.82843 9.5 9.5 10.1716 9.5 11C9.5 11.8284 8.82843 12.5 8 12.5C7.17157 12.5 6.5 11.8284 6.5 11C6.5 10.1716 7.17157 9.5 8 9.5ZM8 6C10.38 6 12.44 7.13 13.8 8.9L15.3 7.4C13.5 5.2 10.9 4 8 4C5.1 4 2.5 5.2 0.7 7.4L2.2 8.9C3.56 7.13 5.62 6 8 6ZM8 1C11.9 1 15.3 2.8 17.6 5.6L19 4.2C16.3 1.2 12.4 0 8 0C3.6 0 -0.3 1.2 -3 4.2L-1.6 5.6C0.7 2.8 4.1 1 8 1Z" transform="scale(0.8) translate(2, 0)"/>
+      </svg>
+      <!-- Battery -->
+      <svg class="status-icon" width="22" height="11" viewBox="0 0 22 11" fill="none" stroke="currentColor">
+        <rect x="0.5" y="0.5" width="18" height="10" rx="2.5" stroke-width="1"/>
+        <rect x="2" y="2" width="13" height="7" rx="1.5" fill="currentColor"/>
+        <path d="M20 3.5V7.5" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="app-shell" id="appShell">
+
+    <!-- ==============================================
+         SCREEN 1: HOME SCREEN
+         ============================================== -->
+    <section id="homeScreen" class="screen active">
+      <!-- Top header -->
+      <header class="app-header">
+        <a class="brand-logo" href="#" data-go="homeScreen">
+          <div class="logo-mark">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M3 10.5L12 3L21 10.5V20C21 20.5523 20.5523 21 20 21H4C3.44772 21 3 20.5523 3 20V10.5Z" fill="#1860E8"/>
+              <path d="M9 21V12H15V21H9Z" fill="#FFFFFF"/>
+              <path d="M12 7.5L8.5 10.5H15.5L12 7.5Z" fill="#93C5FD"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">Trust<b>Local</b></span>
+            <span class="brand-slogan" data-t="tagline">Local Experts. At Your Service.</span>
+          </div>
+        </a>
+        <div class="header-right">
+          <label class="lang-pill" aria-label="Choose language">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            <select class="lang-select" id="langSelect">
+              <option value="en">English</option>
+              <option value="hi">हिंदी</option>
+              <option value="mr">मराठी</option>
+            </select>
+            <span class="chevron-down">⌄</span>
+          </label>
+        </div>
+      </header>
+
+      <!-- Location Bar & Notifications -->
+      <div class="home-location-row">
+        <button class="location-pill" id="locationButton">
+          <svg class="pin-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1860E8" stroke-width="2.5">
+            <path d="M12 21C16 16.5 19 13.5 19 9.5C19 5.5 15.866 2 12 2C8.13401 2 5 5.5 5 9.5C5 13.5 8 16.5 12 21Z"/>
+            <circle cx="12" cy="9.5" r="3" fill="#1860E8"/>
+          </svg>
+          <span class="loc-text" id="locationText">Pune, Maharashtra</span>
+          <span class="chevron-down">⌄</span>
+        </button>
+        <button class="bell-btn" id="notificationButton" aria-label="Notifications">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span class="bell-dot"></span>
+        </button>
+      </div>
+
+      <!-- Hero Banner -->
+      <div class="home-hero-card">
+        <div class="hero-left">
+          <h1 class="hero-title" data-t="heroTitle">Home Services<br>Made Simple</h1>
+          <p class="hero-sub" data-t="heroCopy">Trusted local professionals for everyday needs.</p>
+        </div>
+        <div class="hero-right">
+          <img src="assets/illustrations/hero-worker.svg" alt="Service Professional" class="hero-worker-img">
+        </div>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="home-search-pill">
+        <svg class="search-glass" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8E9CB2" stroke-width="2.2">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="search" id="searchInput" placeholder="Search for a service..." data-t-placeholder="searchPlaceholder" autocomplete="off">
+      </div>
+
+      <!-- 3x3 Service Categories Grid -->
+      <div class="category-grid" id="categoryGrid">
+        <button class="cat-card" data-service="Electrician">
+          <div class="cat-art">
+            <img src="assets/services/electrician.svg" alt="Electrician">
+          </div>
+          <span class="cat-name" data-t="catElectrician">Electrician</span>
+        </button>
+
+        <button class="cat-card" data-service="Plumber">
+          <div class="cat-art">
+            <img src="assets/services/plumber.svg" alt="Plumber">
+          </div>
+          <span class="cat-name" data-t="catPlumber">Plumber</span>
+        </button>
+
+        <button class="cat-card" data-service="AC Service">
+          <div class="cat-art">
+            <img src="assets/services/ac-service.svg" alt="AC Service">
+          </div>
+          <span class="cat-name" data-t="catAC">AC Service</span>
+        </button>
+
+        <button class="cat-card" data-service="Carpenter">
+          <div class="cat-art">
+            <img src="assets/services/carpenter.svg" alt="Carpenter">
+          </div>
+          <span class="cat-name" data-t="catCarpenter">Carpenter</span>
+        </button>
+
+        <button class="cat-card" data-service="Appliance Repair">
+          <div class="cat-art">
+            <img src="assets/services/appliance-repair.svg" alt="Appliance Repair">
+          </div>
+          <span class="cat-name" data-t="catAppliance">Appliance Repair</span>
+        </button>
+
+        <button class="cat-card" data-service="Painter">
+          <div class="cat-art">
+            <img src="assets/services/painter.svg" alt="Painter">
+          </div>
+          <span class="cat-name" data-t="catPainter">Painter</span>
+        </button>
+
+        <button class="cat-card" data-service="Cleaning">
+          <div class="cat-art">
+            <img src="assets/services/cleaning.svg" alt="Cleaning">
+          </div>
+          <span class="cat-name" data-t="catCleaning">Cleaning</span>
+        </button>
+
+        <button class="cat-card" data-service="Pest Control">
+          <div class="cat-art">
+            <img src="assets/services/pest-control.svg" alt="Pest Control">
+          </div>
+          <span class="cat-name" data-t="catPestControl">Pest Control</span>
+        </button>
+
+        <button class="cat-card" data-service="More Services" id="moreServicesCard">
+          <div class="cat-art">
+            <img src="assets/services/more-services.svg" alt="More Services">
+          </div>
+          <span class="cat-name" data-t="catMore">More Services</span>
+        </button>
+      </div>
+    </section>
+
+
+    <!-- ==============================================
+         SCREEN 2: CATEGORY DETAIL SCREEN (Plumber)
+         ============================================== -->
+    <section id="categoryScreen" class="screen">
+      <header class="screen-header">
+        <button class="nav-back-btn" data-go="homeScreen" aria-label="Back">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+          </svg>
+        </button>
+        <h2 class="screen-title" id="categoryTitle">Plumber</h2>
+        <div class="header-right">
+          <label class="lang-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            <span class="lang-label">English</span>
+            <span class="chevron-down">⌄</span>
+          </label>
+        </div>
+      </header>
+
+      <!-- Category Hero Banner with worker holding wrench -->
+      <div class="category-banner-card">
+        <div class="cat-banner-text">
+          <p id="categoryHeroDesc">Fix leaks, install fittings, clear blockages and more.</p>
+        </div>
+        <div class="cat-banner-art">
+          <img src="assets/illustrations/plumber-banner.svg" alt="Plumber banner" class="cat-worker-art" id="categoryHeroArt">
+        </div>
+      </div>
+
+      <!-- 3 Highlights Badges -->
+      <div class="highlights-row">
+        <div class="highlight-chip">
+          <div class="hl-icon hl-orange">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.5">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <span data-t="verifiedPros">Verified<br>Professionals</span>
+        </div>
+        <div class="highlight-chip">
+          <div class="hl-icon hl-amber">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.5">
+              <rect x="2" y="4" width="20" height="16" rx="2"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>
+            </svg>
+          </div>
+          <span data-t="upfrontPricing">Upfront<br>Pricing</span>
+        </div>
+        <div class="highlight-chip">
+          <div class="hl-icon hl-blue">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1860E8" stroke-width="2.5">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+          </div>
+          <span data-t="quickService">Quick<br>Service</span>
+        </div>
+      </div>
+
+      <!-- Common Services List -->
+      <div class="common-services-section">
+        <h3 class="section-heading-sm" data-t="commonServices">Common Services</h3>
+        <div class="services-list" id="commonServicesList">
+          <div class="service-item-card" data-service-type="Tap Repair" data-starts="199">
+            <div class="svc-icon-box">
+              <img src="assets/issues/tap-repair.svg" alt="Tap Repair">
+            </div>
+            <div class="svc-details">
+              <h4 class="svc-title">Tap Repair</h4>
+              <p class="svc-price">Starts at ₹199</p>
+            </div>
+            <span class="svc-arrow">›</span>
+          </div>
+
+          <div class="service-item-card" data-service-type="Pipe Leakage Fix" data-starts="299">
+            <div class="svc-icon-box">
+              <img src="assets/issues/pipe-leakage.svg" alt="Pipe Leakage Fix">
+            </div>
+            <div class="svc-details">
+              <h4 class="svc-title">Pipe Leakage Fix</h4>
+              <p class="svc-price">Starts at ₹299</p>
+            </div>
+            <span class="svc-arrow">›</span>
+          </div>
+
+          <div class="service-item-card" data-service-type="Bathroom Fitting" data-starts="399">
+            <div class="svc-icon-box">
+              <img src="assets/issues/bathroom-fitting.svg" alt="Bathroom Fitting">
+            </div>
+            <div class="svc-details">
+              <h4 class="svc-title">Bathroom Fitting</h4>
+              <p class="svc-price">Starts at ₹399</p>
+            </div>
+            <span class="svc-arrow">›</span>
+          </div>
+
+          <div class="service-item-card" data-service-type="Drain Cleaning" data-starts="299">
+            <div class="svc-icon-box">
+              <img src="assets/issues/drain-cleaning.svg" alt="Drain Cleaning">
+            </div>
+            <div class="svc-details">
+              <h4 class="svc-title">Drain Cleaning</h4>
+              <p class="svc-price">Starts at ₹299</p>
+            </div>
+            <span class="svc-arrow">›</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Action Button -->
+      <div class="screen-footer-fixed">
+        <button class="primary-pill-btn" id="viewNearbyBtn">
+          <span data-t="viewNearby">View Nearby Plumbers</span>
+          <span class="btn-arrow">→</span>
+        </button>
+      </div>
+    </section>
+
+
+    <!-- ==============================================
+         SCREEN 3: NEARBY PLUMBERS LIST ("Plumbers near you")
+         ============================================== -->
+    <section id="nearbyScreen" class="screen">
+      <header class="screen-header">
+        <button class="nav-back-btn" data-go="categoryScreen" aria-label="Back">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+          </svg>
+        </button>
+        <h2 class="screen-title" id="nearbyHeaderTitle">Plumbers near you</h2>
+        <div class="header-right">
+          <label class="lang-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            <span class="lang-label">English</span>
+            <span class="chevron-down">⌄</span>
+          </label>
+        </div>
+      </header>
+
+      <!-- Location Pin Bar -->
+      <div class="nearby-location-bar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1860E8" stroke-width="2.5">
+          <path d="M12 21C16 16.5 19 13.5 19 9.5C19 5.5 15.866 2 12 2C8.13401 2 5 5.5 5 9.5C5 13.5 8 16.5 12 21Z"/>
+          <circle cx="12" cy="9.5" r="3" fill="#1860E8"/>
+        </svg>
+        <span class="nearby-loc-text">Baner, Pune 411045</span>
+      </div>
+
+      <!-- Filter / Sort Chips Row -->
+      <div class="filter-chips-row">
+        <div class="filter-dropdown-chip">
+          <select id="filterSort" aria-label="Sort">
+            <option value="recommended">Sort ⌄</option>
+            <option value="rating">Top Rated</option>
+            <option value="price">Lowest Price</option>
+          </select>
+        </div>
+        <div class="filter-dropdown-chip">
+          <select id="filterRating" aria-label="Rating">
+            <option value="all">Rating ⌄</option>
+            <option value="4.5">4.5+ Stars</option>
+            <option value="4.7">4.7+ Stars</option>
+          </select>
+        </div>
+        <div class="filter-dropdown-chip">
+          <select id="filterPrice" aria-label="Price">
+            <option value="all">Price ⌄</option>
+            <option value="250">Under ₹250</option>
+            <option value="300">Under ₹300</option>
+          </select>
+        </div>
+        <button class="filter-icon-btn" aria-label="More Filters">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Partner Cards List -->
+      <div class="partner-list-vertical" id="nearbyPartnerList">
+        <!-- Partner 1: Rohan -->
+        <div class="partner-card" data-partner="Rohan Plumbing Services">
+          <div class="partner-card-avatar" data-open-profile="Rohan Plumbing Services">
+            <img src="assets/partners/rohan.svg" alt="Rohan">
+          </div>
+          <div class="partner-card-info" data-open-profile="Rohan Plumbing Services">
+            <h4 class="partner-name">Rohan Plumbing Services</h4>
+            <div class="partner-rating-row">
+              <span class="star-rating">★ 4.8</span>
+              <span class="review-count">(320)</span>
+              <span class="dot-sep">·</span>
+              <span class="exp-text">2 years experience</span>
+            </div>
+            <div class="partner-tags-row">
+              <span class="tag-badge tag-green">Verified</span>
+              <span class="tag-badge tag-teal">Insured</span>
+            </div>
+          </div>
+          <div class="partner-card-action">
+            <div class="price-box">
+              <span class="price-val">₹299</span>
+              <span class="price-lbl">Starting</span>
+            </div>
+            <button class="book-action-btn" data-book-partner="Rohan Plumbing Services" data-book-price="299">Book</button>
+          </div>
+        </div>
+
+        <!-- Partner 2: Shree Plumbing Works -->
+        <div class="partner-card" data-partner="Shree Plumbing Works">
+          <div class="partner-card-avatar" data-open-profile="Shree Plumbing Works">
+            <img src="assets/partners/shree.svg" alt="Shree">
+          </div>
+          <div class="partner-card-info" data-open-profile="Shree Plumbing Works">
+            <h4 class="partner-name">Shree Plumbing Works</h4>
+            <div class="partner-rating-row">
+              <span class="star-rating">★ 4.6</span>
+              <span class="review-count">(210)</span>
+              <span class="dot-sep">·</span>
+              <span class="exp-text">5 years experience</span>
+            </div>
+            <div class="partner-tags-row">
+              <span class="tag-badge tag-green">Verified</span>
+              <span class="tag-badge tag-orange">Top Rated</span>
+            </div>
+          </div>
+          <div class="partner-card-action">
+            <div class="price-box">
+              <span class="price-val">₹249</span>
+              <span class="price-lbl">Starting</span>
+            </div>
+            <button class="book-action-btn" data-book-partner="Shree Plumbing Works" data-book-price="249">Book</button>
+          </div>
+        </div>
+
+        <!-- Partner 3: QuickFix Plumber -->
+        <div class="partner-card" data-partner="QuickFix Plumber">
+          <div class="partner-card-avatar" data-open-profile="QuickFix Plumber">
+            <img src="assets/partners/quickfix.svg" alt="QuickFix">
+          </div>
+          <div class="partner-card-info" data-open-profile="QuickFix Plumber">
+            <h4 class="partner-name">QuickFix Plumber</h4>
+            <div class="partner-rating-row">
+              <span class="star-rating">★ 4.5</span>
+              <span class="review-count">(180)</span>
+              <span class="dot-sep">·</span>
+              <span class="exp-text">3 years experience</span>
+            </div>
+            <div class="partner-tags-row">
+              <span class="tag-badge tag-green">Verified</span>
+              <span class="tag-badge tag-blue">On-time</span>
+            </div>
+          </div>
+          <div class="partner-card-action">
+            <div class="price-box">
+              <span class="price-val">₹299</span>
+              <span class="price-lbl">Starting</span>
+            </div>
+            <button class="book-action-btn" data-book-partner="QuickFix Plumber" data-book-price="299">Book</button>
+          </div>
+        </div>
+
+        <!-- Partner 4: Pune Home Experts -->
+        <div class="partner-card" data-partner="Pune Home Experts">
+          <div class="partner-card-avatar" data-open-profile="Pune Home Experts">
+            <img src="assets/partners/pune-experts.svg" alt="Pune Home Experts">
+          </div>
+          <div class="partner-card-info" data-open-profile="Pune Home Experts">
+            <h4 class="partner-name">Pune Home Experts</h4>
+            <div class="partner-rating-row">
+              <span class="star-rating">★ 4.7</span>
+              <span class="review-count">(400)</span>
+              <span class="dot-sep">·</span>
+              <span class="exp-text">6 years experience</span>
+            </div>
+            <div class="partner-tags-row">
+              <span class="tag-badge tag-green">Verified</span>
+              <span class="tag-badge tag-orange">Popular</span>
+            </div>
+          </div>
+          <div class="partner-card-action">
+            <div class="price-box">
+              <span class="price-val">₹349</span>
+              <span class="price-lbl">Starting</span>
+            </div>
+            <button class="book-action-btn" data-book-partner="Pune Home Experts" data-book-price="349">Book</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==============================================
+         SCREEN 4: PARTNER PROFILE DETAIL (Rohan)
+         ============================================== -->
+    <section id="partnerProfileScreen" class="screen">
+      <header class="screen-header">
+        <button class="nav-back-btn" data-go="nearbyScreen" aria-label="Back">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+          </svg>
+        </button>
+        <div class="header-logo-center">
+          <div class="logo-mark sm">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M3 10.5L12 3L21 10.5V20C21 20.5523 20.5523 21 20 21H4C3.44772 21 3 20.5523 3 20V10.5Z" fill="#1860E8"/>
+              <path d="M9 21V12H15V21H9Z" fill="#FFFFFF"/>
+            </svg>
+          </div>
+          <span class="brand-name sm">Trust<b>Local</b></span>
+        </div>
+        <div class="header-right">
+          <label class="lang-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            <span class="lang-label">English</span>
+            <span class="chevron-down">⌄</span>
+          </label>
+        </div>
+      </header>
+
+      <!-- Carousel Hero Image with 1/4 badge -->
+      <div class="profile-hero-media">
+        <img src="assets/illustrations/rohan-banner.svg" alt="Rohan Plumbing" class="profile-media-img" id="profileHeroMedia">
+        <span class="carousel-counter">1/4</span>
+      </div>
+
+      <!-- Partner Info Block -->
+      <div class="profile-content-wrap">
+        <h2 class="profile-partner-title" id="profilePartnerName">Rohan Plumbing Services</h2>
+        <div class="profile-rating-line">
+          <span class="star-rating">★ 4.8</span>
+          <span class="review-count">(320 reviews)</span>
+          <span class="dot-sep">·</span>
+          <span class="exp-text">2 years experience</span>
+        </div>
+
+        <div class="profile-badges-row">
+          <span class="tag-badge tag-green">✓ Verified</span>
+          <span class="tag-badge tag-teal">Insured</span>
+          <span class="tag-badge tag-green">✓ Background Checked</span>
+        </div>
+
+        <!-- About Section -->
+        <div class="profile-section-block">
+          <h3 class="section-heading-sm">About</h3>
+          <p class="profile-about-text" id="profileAboutText">
+            Expert in tap repair, leakage fixing, bathroom fittings, water tank installation and more.
+          </p>
+
+          <div class="profile-perks-list">
+            <div class="perk-item">
+              <span class="perk-icon">⌖</span>
+              <span>500+ jobs completed</span>
+            </div>
+            <div class="perk-item">
+              <span class="perk-icon">⏱</span>
+              <span>On-time service</span>
+            </div>
+            <div class="perk-item">
+              <span class="perk-icon">🛡</span>
+              <span>1 year service warranty</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Customer Photos Gallery -->
+        <div class="profile-section-block">
+          <h3 class="section-heading-sm">Customer Photos</h3>
+          <div class="customer-photos-grid">
+            <div class="cust-photo-card"><img src="assets/photos/photo1.svg" alt="Customer work 1"></div>
+            <div class="cust-photo-card"><img src="assets/photos/photo2.svg" alt="Customer work 2"></div>
+            <div class="cust-photo-card"><img src="assets/photos/photo3.svg" alt="Customer work 3"></div>
+            <div class="cust-photo-card"><img src="assets/photos/photo4.svg" alt="Customer work 4"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Sticky Action -->
+      <div class="screen-footer-fixed">
+        <button class="primary-pill-btn" id="bookPartnerBtn">
+          <span>Book This Partner</span>
+        </button>
+      </div>
+    </section>
+
+
+    <!-- ==============================================
+         SCREEN 5: BOOK A SERVICE - STEP 1: DETAILS
+         ============================================== -->
+    <section id="bookingStep1Screen" class="screen">
+      <header class="screen-header">
+        <button class="nav-back-btn" data-go="nearbyScreen" aria-label="Back">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+          </svg>
+        </button>
+        <div class="booking-header-title">
+          <h2>Book a Service</h2>
+          <small id="bookServiceSubtitle">Plumber</small>
+        </div>
+        <div class="header-right">
+          <div class="mini-worker-avatar">
+            <img src="assets/partners/rohan.svg" alt="Partner">
+          </div>
+          <label class="lang-pill">
+            <span class="lang-label">English</span>
+            <span class="chevron-down">⌄</span>
+          </label>
+        </div>
+      </header>
+
+      <!-- Stepper: 1 Details -> 2 Schedule -> 3 Confirm -->
+      <div class="stepper-bar">
+        <button type="button" class="step-node active" data-step-target="bookingStep1Screen" data-go="bookingStep1Screen" aria-label="Step 1 Details" title="Step 1: Details">
+          <div class="step-circle">1</div>
+          <span class="step-label">Details</span>
+        </button>
+        <div class="step-line"></div>
+        <button type="button" class="step-node" data-step-target="bookingStep2Screen" data-go="bookingStep2Screen" aria-label="Step 2 Schedule" title="Step 2: Schedule">
+          <div class="step-circle">2</div>
+          <span class="step-label">Schedule</span>
+        </button>
+        <div class="step-line"></div>
+        <button type="button" class="step-node" data-step-target="bookingStep3Screen" data-go="bookingStep3Screen" aria-label="Step 3 Confirm" title="Step 3: Confirm">
+          <div class="step-circle">3</div>
+          <span class="step-label">Confirm</span>
+        </button>
+      </div>
+
+      <!-- Form Step 1 Content -->
+      <div class="booking-scroll-content">
+        <h3 class="step-question">What do you need help with?</h3>
+
+        <!-- 2x3 Grid of Issues -->
+        <div class="issues-grid" id="issuesGrid">
+          <button type="button" class="issue-card selected" data-issue="Tap Repair">
+            <div class="issue-icon"><img src="assets/issues/tap-repair.svg" alt="Tap Repair"></div>
+            <span class="issue-label">Tap Repair</span>
+          </button>
+
+          <button type="button" class="issue-card" data-issue="Pipe Leakage">
+            <div class="issue-icon"><img src="assets/issues/pipe-leakage.svg" alt="Pipe Leakage"></div>
+            <span class="issue-label">Pipe Leakage</span>
+          </button>
+
+          <button type="button" class="issue-card" data-issue="Bathroom Fitting">
+            <div class="issue-icon"><img src="assets/issues/bathroom-fitting.svg" alt="Bathroom Fitting"></div>
+            <span class="issue-label">Bathroom Fitting</span>
+          </button>
+
+          <button type="button" class="issue-card" data-issue="Drain Cleaning">
+            <div class="issue-icon"><img src="assets/issues/drain-cleaning.svg" alt="Drain Cleaning"></div>
+            <span class="issue-label">Drain Cleaning</span>
+          </button>
+
+          <button type="button" class="issue-card" data-issue="Water Tank">
+            <div class="issue-icon"><img src="assets/issues/water-tank.svg" alt="Water Tank"></div>
+            <span class="issue-label">Water Tank</span>
+          </button>
+
+          <button type="button" class="issue-card" data-issue="Other Issue">
+            <div class="issue-icon"><img src="assets/issues/other-issue.svg" alt="Other Issue"></div>
+            <span class="issue-label">Other Issue</span>
+          </button>
+        </div>
+
+        <!-- Additional Details -->
+        <div class="form-field-group">
+          <label class="field-label">Additional Details <span class="opt-label">(Optional)</span></label>
+          <div class="textarea-wrapper">
+            <textarea id="issueDetailsText" placeholder="Describe the issue..." maxlength="200"></textarea>
+            <span class="char-count" id="detailsCharCount">0/200</span>
+          </div>
+        </div>
+
+        <!-- Add Photos -->
+        <div class="form-field-group">
+          <label class="field-label">Add Photos <span class="opt-label">(Optional)</span></label>
+          <label class="upload-photo-box" for="photoFileInput">
+            <input type="file" id="photoFileInput" accept="image/*" multiple hidden>
+            <div class="upload-inner">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1860E8" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+              </svg>
+              <span id="photoUploadLabel">Add Photos</span>
+            </div>
+          </label>
+          <div class="photo-previews-row" id="photoPreviewsRow"></div>
+        </div>
+
+        <!-- Inline Continue to Schedule Button -->
+        <div class="form-action-row inline-action-wrap">
+          <button type="button" class="primary-pill-btn" id="step1InlineContinueBtn" data-go="bookingStep2Screen">
+            <span>Continue to Schedule</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 1 Sticky Continue Button -->
+      <div class="screen-footer-fixed">
+        <button type="button" class="primary-pill-btn" id="step1ContinueBtn" data-go="bookingStep2Screen">
+          <span>Continue</span>
+          <span class="btn-arrow">→</span>
+        </button>
+      </div>
+    </section>
+
+
+    <!-- ==============================================
+         SCREEN 6: BOOK A SERVICE - STEP 2: SCHEDULE
+         ============================================== -->
+    <section id="bookingStep2Screen" class="screen">
+      <header class="screen-header">
+        <button class="nav-back-btn" data-go="bookingStep1Screen" aria-label="Back">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+          </svg>
+        </button>
+        <div class="booking-header-title">
+          <h2>Book a Service</h2>
+          <small>Plumber</small>
+        </div>
+        <div class="header-right">
+          <label class="lang-pill">
+            <span class="lang-label">English</span>
+            <span class="chevron-down">⌄</span>
+          </label>
+        </div>
+      </header>
+
+      <!-- Stepper: 1 Details (Completed) -> 2 Schedule (Active) -> 3 Confirm -->
+      <div class="stepper-bar">
+        <button type="button" class="step-node completed" data-step-target="bookingStep1Screen" data-go="bookingStep1Screen" aria-label="Step 1 Details" title="Step 1: Details">
+          <div class="step-circle">✓</div>
+          <span class="step-label">Details</span>
+        </button>
+        <div class="step-line filled"></div>
+        <button type="button" class="step-node active" data-step-target="bookingStep2Screen" data-go="bookingStep2Screen" aria-label="Step 2 Schedule" title="Step 2: Schedule">
+          <div class="step-circle">2</div>
+          <span class="step-label">Schedule</span>
+        </button>
+        <div class="step-line"></div>
+        <button type="button" class="step-node" data-step-target="bookingStep3Screen" data-go="bookingStep3Screen" aria-label="Step 3 Confirm" title="Step 3: Confirm">
+          <div class="step-circle">3</div>
+          <span class="step-label">Confirm</span>
+        </button>
+      </div>
+
+      <div class="booking-scroll-content">
+        <!-- When do you need the service? -->
+        <h3 class="step-question">When do you need the service?</h3>
+        <div class="schedule-options-row">
+          <div class="schedule-opt-card selected" id="optAsap" data-when="asap">
+            <div class="opt-icon-bolt">⚡</div>
+            <div class="opt-text">
+              <strong>As soon as possible</strong>
+              <small>(Within 1-2 hours)</small>
+            </div>
+          </div>
+
+          <div class="schedule-opt-card" id="optLater" data-when="later">
+            <div class="opt-icon-cal">▦</div>
+            <div class="opt-text">
+              <strong>Schedule for later</strong>
+              <small>Choose date & time</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Date / Time picker if later selected -->
+        <div class="schedule-picker-wrap" id="schedulePickerWrap" hidden>
+          <label class="field-label">Select Date & Time</label>
+          <input type="datetime-local" id="scheduledDateTime" class="custom-input">
+        </div>
+
+        <!-- Your Address -->
+        <div class="form-field-group">
+          <div class="field-title-row">
+            <label class="field-label">Your Address</label>
+            <button type="button" class="link-btn-sm" id="useCurrentLocLink">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1860E8" stroke-width="2.5">
+                <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3" fill="#1860E8"/>
+              </svg>
+              <span>Use Current Location</span>
+            </button>
+          </div>
+
+          <div class="address-card">
+            <div class="addr-icon">⌂</div>
+            <div class="addr-info">
+              <strong>Home</strong>
+              <p id="userAddressDisplay">Baner, Pune, Maharashtra 411045</p>
+            </div>
+            <button type="button" class="change-link-btn" id="changeAddressBtn">Change</button>
+          </div>
+        </div>
+
+        <!-- Contact Details -->
+        <div class="form-field-group">
+          <label class="field-label">Contact Details</label>
+
+          <div class="input-with-icon">
+            <span class="input-icon">👤</span>
+            <div class="input-col">
+              <span class="input-sublabel">Your Name</span>
+              <input type="text" id="contactNameInput" value="Ravi Patil" placeholder="Enter full name" required>
+            </div>
+          </div>
+
+          <div class="input-with-icon">
+            <span class="input-icon">📞</span>
+            <div class="input-col">
+              <span class="input-sublabel">Phone Number</span>
+              <input type="tel" id="contactPhoneInput" value="+91 98765 43210" placeholder="+91 XXXXX XXXXX" required>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inline Continue to Confirm Button -->
+        <div class="form-action-row inline-action-wrap">
+          <button type="button" class="primary-pill-btn" id="step2InlineContinueBtn" data-go="bookingStep3Screen">
+            <span>Continue to Confirm</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2 Sticky Continue Button -->
+      <div class="screen-footer-fixed">
+        <button type="button" class="primary-pill-btn" id="step2ContinueBtn" data-go="bookingStep3Screen">
+          <span>Continue</span>
+          <span class="btn-arrow">→</span>
+        </button>
+      </div>
+    </section>
+
+
+    <!-- ==============================================
+         SCREEN 7: BOOK A SERVICE - STEP 3: CONFIRM
+         ============================================== -->
+    <section id="bookingStep3Screen" class="screen">
+      <header class="screen-header">
+        <button class="nav-back-btn" data-go="bookingStep2Screen" aria-label="Back">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+          </svg>
+        </button>
+        <div class="booking-header-title">
+          <h2>Book a Service</h2>
+          <small>Plumber</small>
+        </div>
+        <div class="header-right">
+          <label class="lang-pill">
+            <span class="lang-label">English</span>
+            <span class="chevron-down">⌄</span>
+          </label>
+        </div>
+      </header>
+
+      <!-- Stepper: 1 Details ✓ -> 2 Schedule ✓ -> 3 Confirm (Active) -->
+      <div class="stepper-bar">
+        <button type="button" class="step-node completed" data-step-target="bookingStep1Screen" data-go="bookingStep1Screen" aria-label="Step 1 Details" title="Step 1: Details">
+          <div class="step-circle">✓</div>
+          <span class="step-label">Details</span>
+        </button>
+        <div class="step-line filled"></div>
+        <button type="button" class="step-node completed" data-step-target="bookingStep2Screen" data-go="bookingStep2Screen" aria-label="Step 2 Schedule" title="Step 2: Schedule">
+          <div class="step-circle">✓</div>
+          <span class="step-label">Schedule</span>
+        </button>
+        <div class="step-line filled"></div>
+        <button type="button" class="step-node active" data-step-target="bookingStep3Screen" data-go="bookingStep3Screen" aria-label="Step 3 Confirm" title="Step 3: Confirm">
+          <div class="step-circle">3</div>
+          <span class="step-label">Confirm</span>
+        </button>
+      </div>
+
+      <div class="booking-scroll-content">
+        <!-- Service Details Summary Card -->
+        <div class="confirm-summary-card">
+          <div class="summary-top-row">
+            <h3 class="summary-card-title">Service Details</h3>
+            <button type="button" class="edit-link-btn" id="editServiceDetailsBtn">Edit</button>
+          </div>
+
+          <!-- Problem summary -->
+          <div class="summary-item-lead">
+            <div class="summary-icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1860E8" stroke-width="2.5">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+            </div>
+            <div class="summary-lead-text">
+              <h4 id="confirmIssueTitle">Tap Repair</h4>
+              <p id="confirmIssueDesc">Fixing a leaking tap</p>
+            </div>
+          </div>
+
+          <div class="summary-divider"></div>
+
+          <!-- Key value rows -->
+          <div class="summary-row">
+            <div class="summary-row-label">
+              <span class="row-icon">⏱</span>
+              <span>Service Type</span>
+            </div>
+            <div class="summary-row-val" id="confirmServiceTypeVal">As soon as possible</div>
+          </div>
+
+          <div class="summary-row">
+            <div class="summary-row-label">
+              <span class="row-icon">📍</span>
+              <span>Address</span>
+            </div>
+            <div class="summary-row-val" id="confirmAddressVal">Baner, Pune, Maharashtra 411045</div>
+          </div>
+
+          <div class="summary-row">
+            <div class="summary-row-label">
+              <span class="row-icon">👤</span>
+              <span>Contact</span>
+            </div>
+            <div class="summary-row-val">
+              <strong id="confirmContactNameVal">Ravi Patil</strong><br>
+              <span id="confirmContactPhoneVal">+91 98765 43210</span>
+            </div>
+          </div>
+
+          <div class="summary-divider"></div>
+
+          <!-- Pricing Estimate -->
+          <div class="summary-row price-highlight-row">
+            <div class="summary-row-label">
+              <span class="row-icon">🪙</span>
+              <span>Estimated Price</span>
+            </div>
+            <div class="summary-row-val">
+              <span class="confirm-price-range" id="confirmPriceRange">₹199 - ₹399</span>
+              <small class="confirm-price-note">Final amount may vary after inspection.</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inline Confirm Booking Button -->
+        <div class="form-action-row inline-action-wrap">
+          <button type="button" class="primary-pill-btn confirm-btn" id="step3InlineConfirmBtn">
+            <span class="check-icon">✓</span>
+            <span>Confirm Booking</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Confirm Booking Button -->
+      <div class="screen-footer-fixed">
+        <button type="button" class="primary-pill-btn confirm-btn" id="confirmBookingBtn">
+          <span class="check-icon">✓</span>
+          <span>Confirm Booking</span>
+        </button>
+      </div>
+    </section>
+
+
+    <!-- ==============================================
+         SCREEN 8: BOOKING STATUS / LIVE TRACKING
+         ============================================== -->
+    <section id="trackingScreen" class="screen">
+      <header class="screen-header">
+        <button class="nav-back-btn" data-go="homeScreen" aria-label="Back">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+          </svg>
+        </button>
+        <h2 class="screen-title">Booking Status</h2>
+        <div class="header-right">
+          <button class="icon-btn-ghost" id="refreshTrackingBtn" title="Refresh">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- 5-Step Timeline Tracker -->
+      <div class="timeline-stepper">
+        <div class="timeline-step completed">
+          <div class="t-circle">✓</div>
+          <span class="t-title">Request<br>Sent</span>
+        </div>
+        <div class="t-connector filled"></div>
+        <div class="timeline-step completed">
+          <div class="t-circle">✓</div>
+          <span class="t-title">Partner<br>Assigned</span>
+          <span class="t-time">10:15 AM</span>
+        </div>
+        <div class="t-connector filled"></div>
+        <div class="timeline-step active">
+          <div class="t-circle">3</div>
+          <span class="t-title">On the Way</span>
+          <span class="t-time">10:25 AM</span>
+        </div>
+        <div class="t-connector"></div>
+        <div class="timeline-step">
+          <div class="t-circle">4</div>
+          <span class="t-title">Service In Progress</span>
+        </div>
+        <div class="t-connector"></div>
+        <div class="timeline-step">
+          <div class="t-circle">5</div>
+          <span class="t-title">Completed</span>
+        </div>
+      </div>
+
+      <!-- Partner Info Card with Call & Message -->
+      <div class="tracking-partner-card">
+        <div class="partner-card-avatar">
+          <img src="assets/partners/rohan.svg" alt="Rohan">
+        </div>
+        <div class="partner-card-info">
+          <h4 class="partner-name">Rohan Plumbing Services</h4>
+          <div class="partner-rating-row">
+            <span class="star-rating">★ 4.8</span>
+            <span class="review-count">(320)</span>
+            <span class="dot-sep">·</span>
+            <span class="exp-text">2 years experience</span>
+          </div>
+        </div>
+        <div class="tracking-action-icons">
+          <button class="circle-btn-action" id="callPartnerBtn" aria-label="Call Partner">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1860E8" stroke-width="2.2">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+          </button>
+          <button class="circle-btn-action" id="chatPartnerBtn" aria-label="Message Partner">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1860E8" stroke-width="2.2">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Vector Map with Route & Pins -->
+      <div class="tracking-map-wrap">
+        <img src="assets/illustrations/map-tracking.svg" alt="Live Route Map" class="tracking-map-img">
+      </div>
+
+      <!-- Partner Arrival Notice Box -->
+      <div class="tracking-status-notice">
+        <h4 class="notice-title">Your partner is on the way</h4>
+        <p class="notice-sub">Rohan will reach your location in about 5 minutes.</p>
+      </div>
+    </section>
+
+
+    <!-- ==============================================
+         SCREEN 9: TRUSTLOCAL PARTNER APP
+         ============================================== -->
+    <section id="partnerAppScreen" class="screen">
+      <!-- Partner Header -->
+      <header class="partner-topbar">
+        <div class="partner-brand">
+          <div class="logo-mark sm">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M3 10.5L12 3L21 10.5V20C21 20.5523 20.5523 21 20 21H4C3.44772 21 3 20.5523 3 20V10.5Z" fill="#1860E8"/>
+              <path d="M9 21V12H15V21H9Z" fill="#FFFFFF"/>
+            </svg>
+          </div>
+          <span class="partner-brand-text">Trust<b>Local</b> <small>Partner</small></span>
+        </div>
+        <div class="partner-header-controls">
+          <button class="online-toggle-pill active" id="partnerOnlineToggle">
+            <span class="online-dot"></span>
+            <span id="partnerOnlineStatusText">Online</span>
+          </button>
+          <button class="bell-btn sm" id="partnerBellBtn" aria-label="Partner notifications">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Welcome Banner -->
+      <div class="partner-welcome-banner">
+        <div class="partner-banner-content">
+          <h2 class="partner-greet-title">Good morning,<br><strong>Rohan!</strong></h2>
+          <p class="partner-greet-sub">You have <span id="partnerNewCount">3</span> new job requests</p>
+        </div>
+        <div class="partner-banner-art">
+          <img src="assets/illustrations/partner-banner.svg" alt="Partner Worker" class="partner-art-img">
+        </div>
+      </div>
+
+      <!-- 3 Key Metric Cards -->
+      <div class="partner-stats-row">
+        <div class="partner-stat-card">
+          <span class="stat-number" id="statNewReqs">3</span>
+          <span class="stat-label">New Requests</span>
+        </div>
+        <div class="partner-stat-card">
+          <span class="stat-number" id="statTodayJobs">5</span>
+          <span class="stat-label">Today's Jobs</span>
+        </div>
+        <div class="partner-stat-card">
+          <span class="stat-number" id="statEarnings">₹2,450</span>
+          <span class="stat-label">Today's Earnings</span>
+        </div>
+      </div>
+
+      <!-- Partner Filter Tabs -->
+      <div class="partner-tabs-row">
+        <button class="partner-tab-btn active" data-tab="new">New Requests (<span id="tabNewBadge">3</span>)</button>
+        <button class="partner-tab-btn" data-tab="ongoing">Ongoing (2)</button>
+        <button class="partner-tab-btn" data-tab="completed">Completed</button>
+      </div>
+
+      <!-- Job Requests Container -->
+      <div class="partner-job-cards-list" id="partnerJobsContainer">
+        <!-- Job Card 1 -->
+        <div class="partner-job-card">
+          <div class="job-card-header">
+            <div class="job-type-tag">
+              <span class="job-pin-dot">📍</span>
+              <strong>Tap Repair</strong>
+              <span class="dot-sep">·</span>
+              <span class="job-area">Baner, Pune</span>
+            </div>
+            <span class="job-time-ago">10 min ago</span>
+          </div>
+
+          <p class="job-problem-desc">Kitchen tap is leaking. Need to fix it.</p>
+          <div class="job-estimate-val">₹249 <small>(est.)</small></div>
+
+          <div class="job-btn-actions">
+            <button class="btn-decline" data-action="decline" data-id="job-1">✕ Decline</button>
+            <button class="btn-accept" data-action="accept" data-id="job-1">Accept</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==============================================
+         OFFERS SCREEN (For Offers Navigation)
+         ============================================== -->
+    <section id="offersScreen" class="screen">
+      <header class="screen-header">
+        <button class="nav-back-btn" data-go="homeScreen" aria-label="Back">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+          </svg>
+        </button>
+        <h2 class="screen-title">Special Offers</h2>
+        <div class="header-right"></div>
+      </header>
+      <div class="offers-content-wrap">
+        <div class="offer-card promo-blue">
+          <span class="offer-tag">FIRST BOOKING</span>
+          <h3>Flat ₹100 Off</h3>
+          <p>Get ₹100 discount on your first plumbing or electrician service.</p>
+          <div class="offer-code-pill">CODE: <b>TRUST100</b></div>
+        </div>
+        <div class="offer-card promo-orange">
+          <span class="offer-tag">SEASONAL</span>
+          <h3>20% Off AC Servicing</h3>
+          <p>Comprehensive AC deep cleaning and gas inspection.</p>
+          <div class="offer-code-pill">CODE: <b>SUMMERCOOL</b></div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==============================================
+         PROFILE & SETTINGS SCREEN
+         ============================================== -->
+    <section id="profileScreen" class="screen">
+      <header class="screen-header">
+        <button class="nav-back-btn" data-go="homeScreen" aria-label="Back">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+          </svg>
+        </button>
+        <h2 class="screen-title">Profile & Settings</h2>
+        <div class="header-right"></div>
+      </header>
+
+      <div class="profile-settings-content">
+        <div class="user-profile-header">
+          <div class="user-avatar-circle">
+            <span>RP</span>
+          </div>
+          <div class="user-meta">
+            <h3>Ravi Patil</h3>
+            <p>+91 98765 43210 · Baner, Pune</p>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <h4 class="settings-group-title">App Mode</h4>
+          <div class="mode-toggle-row">
+            <button class="mode-btn active" id="modeCustomerBtn">
+              <span>👤 Customer Mode</span>
+            </button>
+            <button class="mode-btn" id="modePartnerBtn">
+              <span>🧰 Partner App</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <h4 class="settings-group-title">App Language</h4>
+          <select id="profileLanguageSelect" class="custom-select">
+            <option value="en">English (Default)</option>
+            <option value="hi">हिंदी (Hindi)</option>
+            <option value="mr">मराठी (Marathi)</option>
+          </select>
+        </div>
+
+        <!-- AWS Cloud Services Integration Card -->
+        <div class="settings-card aws-settings-card">
+          <div class="aws-card-header">
+            <span class="aws-cloud-icon">☁️</span>
+            <div class="aws-header-text">
+              <h4 class="settings-group-title" style="margin-bottom: 2px;">AWS Cloud Services</h4>
+              <p class="aws-card-subtitle">EventBridge • Lambda • SNS • DynamoDB</p>
+            </div>
+            <span class="aws-status-badge" id="awsStatusBadge">Local Mode</span>
+          </div>
+
+          <div class="aws-chips-row">
+            <span class="aws-service-pill">⚡ EventBridge Bus</span>
+            <span class="aws-service-pill">λ 3 Lambdas</span>
+            <span class="aws-service-pill">🔔 SNS Alerts</span>
+            <span class="aws-service-pill">🗄 DynamoDB</span>
+          </div>
+
+          <div class="aws-input-group">
+            <label class="input-sublabel" for="awsApiUrlInput">Amazon API Gateway URL</label>
+            <input type="url" id="awsApiUrlInput" class="custom-input" placeholder="https://xxxx.execute-api.ap-south-1.amazonaws.com">
+          </div>
+
+          <div class="aws-btn-row">
+            <button type="button" class="btn-aws-primary" id="saveAwsConfigBtn">Connect to AWS</button>
+            <button type="button" class="btn-aws-secondary" id="testAwsAlertBtn">Test AWS Flow</button>
+          </div>
+          <div id="awsTestResultMsg" class="aws-test-msg" hidden></div>
+        </div>
+
+        <div class="settings-card">
+          <h4 class="settings-group-title">My Recent Activity</h4>
+          <div id="userBookingsList" class="user-bookings-list">
+            <div class="empty-bookings-notice">
+              <span>No bookings yet. Tap below to find a local expert!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /.app-shell -->
+
+  <!-- Customer Bottom Navigation (Default) -->
+  <nav class="bottom-nav-bar" id="customerBottomNav">
+    <button class="bottom-tab-item active" data-screen="homeScreen">
+      <svg class="tab-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+        <polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
+      <span class="tab-label">Home</span>
+    </button>
+
+    <button class="bottom-tab-item" data-screen="trackingScreen">
+      <svg class="tab-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+        <line x1="16" y1="2" x2="16" y2="6"/>
+        <line x1="8" y1="2" x2="8" y2="6"/>
+        <line x1="3" y1="10" x2="21" y2="10"/>
+      </svg>
+      <span class="tab-label">Bookings</span>
+    </button>
+
+    <button class="bottom-tab-item" data-screen="offersScreen">
+      <svg class="tab-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+        <line x1="7" y1="7" x2="7.01" y2="7"/>
+      </svg>
+      <span class="tab-label">Offers</span>
+    </button>
+
+    <button class="bottom-tab-item" data-screen="profileScreen">
+      <svg class="tab-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+        <circle cx="12" cy="7" r="4"/>
+      </svg>
+      <span class="tab-label">Profile</span>
+    </button>
+  </nav>
+
+  <!-- Partner Bottom Navigation (When in Partner mode) -->
+  <nav class="bottom-nav-bar partner-nav" id="partnerBottomNav" hidden>
+    <button class="bottom-tab-item active" data-screen="partnerAppScreen">
+      <svg class="tab-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+      </svg>
+      <span class="tab-label">Jobs</span>
+    </button>
+
+    <button class="bottom-tab-item" id="partnerEarningsTab">
+      <svg class="tab-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="12" y1="1" x2="12" y2="23"/>
+        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+      </svg>
+      <span class="tab-label">Earnings</span>
+    </button>
+
+    <button class="bottom-tab-item" data-screen="profileScreen">
+      <svg class="tab-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+        <circle cx="12" cy="7" r="4"/>
+      </svg>
+      <span class="tab-label">Profile</span>
+    </button>
+  </nav>
+
+  <!-- Home Indicator (iPhone style) -->
+  <div class="home-indicator"></div>
+</div><!-- /.device-frame -->
+
+<script src="app.js?v=20261014"></script>
+</body>
+</html>

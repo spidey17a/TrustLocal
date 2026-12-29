@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="plSkin" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FCD3B0"/>
+      <stop offset="100%" stop-color="#EAA676"/>
+    </linearGradient>
+    <linearGradient id="plCap" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E65D5"/>
+      <stop offset="100%" stop-color="#1244A0"/>
+    </linearGradient>
+    <linearGradient id="plShirt" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E6DEB"/>
+      <stop offset="100%" stop-color="#0E45AA"/>
+    </linearGradient>
+    <linearGradient id="plWrench" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EF4444"/>
+      <stop offset="100%" stop-color="#B91C1C"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Water drops in background -->
+  <circle cx="82" cy="28" r="2.5" fill="#38BDF8" opacity="0.6"/>
+  <circle cx="20" cy="40" r="2" fill="#60A5FA" opacity="0.5"/>
+
+  <!-- Body -->
+  <path d="M25 100 C25 76, 35 66, 55 65 C59 64, 71 64, 75 65 C95 66, 105 76, 105 100 Z" fill="url(#plShirt)"/>
+  <path d="M55 65 L65 78 L61 82 L51 69 Z" fill="#2E7BF0"/>
+  <path d="M75 65 L65 78 L69 82 L79 69 Z" fill="#1C5BBD"/>
+
+  <!-- Arm holding Pipe Wrench on left -->
+  <path d="M38 76 C32 72, 24 58, 28 50 C31 46, 36 48, 40 54 C42 57, 44 68, 46 76 Z" fill="#1856BD"/>
+  <ellipse cx="29" cy="50" rx="4.5" ry="4.5" fill="url(#plSkin)"/>
+
+  <!-- Red Wrench -->
+  <g transform="translate(26, 26) rotate(-10)">
+    <rect x="-3" y="10" width="6" height="28" rx="2" fill="url(#plWrench)"/>
+    <rect x="-4" y="7" width="8" height="4" rx="1" fill="#71717A"/>
+    <path d="M-4 7 L-4 -3 L9 -3 L9 1 L2 1 L2 7 Z" fill="#9CA3AF"/>
+    <path d="M0 -3 L0 -8 L11 -8 L11 -4 L6 -4 L6 -3 Z" fill="#D1D5DB"/>
+  </g>
+
+  <!-- Neck & Face -->
+  <rect x="59" y="55" width="12" height="12" rx="2" fill="#E89B6A"/>
+  <ellipse cx="50" cy="45" rx="3.5" ry="5.5" fill="#EAA676"/>
+  <ellipse cx="80" cy="45" rx="3.5" ry="5.5" fill="#EAA676"/>
+  <ellipse cx="65" cy="44" rx="17" ry="18" fill="url(#plSkin)"/>
+
+  <!-- Features -->
+  <path d="M50 40 C50 45, 52 48, 53 48 L53 38 Z" fill="#242124"/>
+  <path d="M80 40 C80 45, 78 48, 77 48 L77 38 Z" fill="#242124"/>
+  <ellipse cx="58" cy="42" rx="2.4" ry="2.6" fill="#242124"/>
+  <ellipse cx="72" cy="42" rx="2.4" ry="2.6" fill="#242124"/>
+  <circle cx="59" cy="41" r="0.8" fill="#FFFFFF"/>
+  <circle cx="73" cy="41" r="0.8" fill="#FFFFFF"/>
+  <!-- Smile -->
+  <path d="M58 51 Q65 58 72 51" fill="#751A18" stroke="#D27E4B" stroke-width="0.6"/>
+  <path d="M60 52 Q65 55 70 52" fill="#FFFFFF"/>
+  <ellipse cx="54" cy="47" rx="3" ry="1.8" fill="#F4837D" opacity="0.4"/>
+  <ellipse cx="76" cy="47" rx="3" ry="1.8" fill="#F4837D" opacity="0.4"/>
+
+  <!-- Cap -->
+  <path d="M50 36 C50 20, 57 14, 65 14 C73 14, 80 20, 80 36 Z" fill="url(#plCap)"/>
+  <path d="M47 35 C53 39, 77 39, 83 35 C84 33, 77 32, 65 32 C53 32, 46 33, 47 35 Z" fill="#1244A0"/>
+  <circle cx="65" cy="24" r="3.5" fill="#FFFFFF"/>
+  <path d="M63 24 L64 25 L67 22" stroke="#1E6DEB" stroke-width="1" stroke-linecap="round"/>
+</svg>

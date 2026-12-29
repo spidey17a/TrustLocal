@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" fill="none">
+  <defs>
+    <linearGradient id="pbSkinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FCD3B0"/>
+      <stop offset="100%" stop-color="#EAA676"/>
+    </linearGradient>
+    <linearGradient id="pbCapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E65D5"/>
+      <stop offset="100%" stop-color="#1244A0"/>
+    </linearGradient>
+    <linearGradient id="pbShirtGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E6DEB"/>
+      <stop offset="100%" stop-color="#0E45AA"/>
+    </linearGradient>
+    <linearGradient id="wrenchGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EF4444"/>
+      <stop offset="100%" stop-color="#B91C1C"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background decorative water droplets & sparkles -->
+  <circle cx="165" cy="90" r="65" fill="#E0F2FE" opacity="0.6"/>
+  <circle cx="215" cy="40" r="5" fill="#38BDF8" opacity="0.6"/>
+  <circle cx="75" cy="55" r="4" fill="#60A5FA" opacity="0.5"/>
+  <path d="M60 85 C60 80, 68 70, 68 70 C68 70, 76 80, 76 85 C76 89, 72 93, 68 93 C64 93, 60 89, 60 85 Z" fill="#38BDF8" opacity="0.4"/>
+  <path d="M210 120 C210 116, 216 108, 216 108 C216 108, 222 116, 222 120 C222 123, 219 126, 216 126 C213 126, 210 123, 210 120 Z" fill="#38BDF8" opacity="0.5"/>
+
+  <!-- Serviceman Character (Right-centered) -->
+  <g id="plumberCharacter">
+    <!-- Shirt / Body -->
+    <path d="M100 180 C100 135, 120 120, 150 118 C158 117, 178 117, 186 118 C216 120, 236 135, 236 180 Z" fill="url(#pbShirtGrad)"/>
+    <path d="M150 118 L168 140 L162 146 L144 124 Z" fill="#2E7BF0"/>
+    <path d="M186 118 L168 140 L174 146 L192 124 Z" fill="#1C5BBD"/>
+    <!-- Buttons -->
+    <circle cx="168" cy="148" r="1.5" fill="#FFFFFF"/>
+    <circle cx="168" cy="158" r="1.5" fill="#FFFFFF"/>
+
+    <!-- Left Arm raised holding pipe wrench -->
+    <!-- Arm -->
+    <path d="M115 136 C105 130, 95 110, 102 96 C106 88, 116 88, 122 96 C124 100, 128 118, 134 130 Z" fill="#1856BD"/>
+    <!-- Hand gripping tool -->
+    <ellipse cx="106" cy="94" rx="8" ry="8" fill="url(#pbSkinGrad)"/>
+
+    <!-- Pipe Wrench in Hand -->
+    <g transform="translate(102, 45) rotate(-15)">
+      <!-- Wrench Handle -->
+      <rect x="-5" y="16" width="10" height="48" rx="4" fill="url(#wrenchGrad)"/>
+      <circle cx="0" cy="56" r="3" fill="#FFFFFF" opacity="0.8"/>
+      <!-- Knurled adjusting nut -->
+      <rect x="-7" y="12" width="14" height="6" rx="1.5" fill="#71717A"/>
+      <!-- Wrench Jaw Body -->
+      <path d="M-6 12 L-6 -6 L14 -6 L14 2 L4 2 L4 12 Z" fill="#9CA3AF"/>
+      <!-- Hook Jaw -->
+      <path d="M0 -6 L0 -16 L18 -16 L18 -8 L10 -8 L10 -6 Z" fill="#D1D5DB"/>
+      <!-- Teeth -->
+      <line x1="4" y1="-5" x2="4" y2="1" stroke="#4B5563" stroke-width="1.5"/>
+      <line x1="8" y1="-5" x2="8" y2="1" stroke="#4B5563" stroke-width="1.5"/>
+      <line x1="2" y1="-9" x2="8" y2="-9" stroke="#4B5563" stroke-width="1.5"/>
+    </g>
+
+    <!-- Neck -->
+    <rect x="158" y="100" width="20" height="20" rx="3" fill="#E89B6A"/>
+    <!-- Ears -->
+    <ellipse cx="143" cy="85" rx="5" ry="8" fill="#EAA676"/>
+    <ellipse cx="193" cy="85" rx="5" ry="8" fill="#EAA676"/>
+
+    <!-- Head / Face -->
+    <ellipse cx="168" cy="84" rx="27" ry="29" fill="url(#pbSkinGrad)"/>
+    <!-- Sideburns -->
+    <path d="M143 78 C143 85, 147 90, 149 90 L149 75 Z" fill="#242124"/>
+    <path d="M193 78 C193 85, 189 90, 187 90 L187 75 Z" fill="#242124"/>
+
+    <!-- Eyebrows -->
+    <path d="M151 74 Q157 70 162 73" stroke="#242124" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M174 73 Q179 70 185 74" stroke="#242124" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- Eyes -->
+    <ellipse cx="156" cy="80" rx="3.8" ry="4.2" fill="#242124"/>
+    <ellipse cx="180" cy="80" rx="3.8" ry="4.2" fill="#242124"/>
+    <circle cx="158" cy="78" r="1.3" fill="#FFFFFF"/>
+    <circle cx="182" cy="78" r="1.3" fill="#FFFFFF"/>
+
+    <!-- Nose -->
+    <path d="M167 80 Q170 87 166 89 Q170 91 172 89" stroke="#D27E4B" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+
+    <!-- Friendly Smile -->
+    <path d="M157 95 Q168 107 179 95" fill="#751A18" stroke="#D27E4B" stroke-width="0.8"/>
+    <path d="M160 96 Q168 101 176 96" fill="#FFFFFF"/>
+
+    <!-- Cheeks blush -->
+    <ellipse cx="150" cy="89" rx="5" ry="3" fill="#F4837D" opacity="0.45"/>
+    <ellipse cx="186" cy="89" rx="5" ry="3" fill="#F4837D" opacity="0.45"/>
+
+    <!-- Cap -->
+    <path d="M143 72 C143 48, 155 38, 168 38 C181 38, 193 48, 193 72 Z" fill="url(#pbCapGrad)"/>
+    <path d="M138 69 C148 76, 188 76, 198 69 C200 66, 188 63, 168 63 C148 63, 136 66, 138 69 Z" fill="#1244A0"/>
+    <path d="M140 69 C149 74, 187 74, 196 69" stroke="#3B82F6" stroke-width="1.3" fill="none"/>
+    <circle cx="168" cy="53" r="5.5" fill="#FFFFFF"/>
+    <path d="M166 53 L167 55 L171 50" stroke="#1E6DEB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

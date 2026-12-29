@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="acSkin" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FCD3B0"/>
+      <stop offset="100%" stop-color="#EAA676"/>
+    </linearGradient>
+    <linearGradient id="acCap" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E65D5"/>
+      <stop offset="100%" stop-color="#1244A0"/>
+    </linearGradient>
+    <linearGradient id="acShirt" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E6DEB"/>
+      <stop offset="100%" stop-color="#0E45AA"/>
+    </linearGradient>
+  </defs>
+
+  <!-- AC Indoor Unit on right -->
+  <g transform="translate(62, 38)">
+    <rect x="0" y="0" width="34" height="18" rx="3" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.2" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.08))"/>
+    <line x1="4" y1="13" x2="30" y2="13" stroke="#60A5FA" stroke-width="1"/>
+    <!-- LED temp display -->
+    <rect x="22" y="3" width="7" height="4" rx="1" fill="#10B981" opacity="0.8"/>
+    <!-- Cold air waves -->
+    <path d="M6 16 C8 21, 5 24, 7 28" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+    <path d="M16 16 C18 21, 15 24, 17 28" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+    <path d="M26 16 C28 21, 25 24, 27 28" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+  </g>
+
+  <!-- Character on left -->
+  <path d="M10 100 C10 76, 20 66, 40 65 C44 64, 56 64, 60 65 C80 66, 90 76, 90 100 Z" fill="url(#acShirt)"/>
+  <path d="M40 65 L50 78 L46 82 L36 69 Z" fill="#2E7BF0"/>
+  <path d="M60 65 L50 78 L54 82 L64 69 Z" fill="#1C5BBD"/>
+
+  <!-- Neck & Face -->
+  <rect x="44" y="55" width="12" height="12" rx="2" fill="#E89B6A"/>
+  <ellipse cx="35" cy="45" rx="3.5" ry="5.5" fill="#EAA676"/>
+  <ellipse cx="65" cy="45" rx="3.5" ry="5.5" fill="#EAA676"/>
+  <ellipse cx="50" cy="44" rx="17" ry="18" fill="url(#acSkin)"/>
+
+  <!-- Features -->
+  <path d="M35 40 C35 45, 37 48, 38 48 L38 38 Z" fill="#242124"/>
+  <path d="M65 40 C65 45, 63 48, 62 48 L62 38 Z" fill="#242124"/>
+  <ellipse cx="43" cy="42" rx="2.4" ry="2.6" fill="#242124"/>
+  <ellipse cx="57" cy="42" rx="2.4" ry="2.6" fill="#242124"/>
+  <circle cx="44" cy="41" r="0.8" fill="#FFFFFF"/>
+  <circle cx="58" cy="41" r="0.8" fill="#FFFFFF"/>
+  <!-- Smile -->
+  <path d="M43 51 Q50 58 57 51" fill="#751A18" stroke="#D27E4B" stroke-width="0.6"/>
+  <path d="M45 52 Q50 55 55 52" fill="#FFFFFF"/>
+  <ellipse cx="39" cy="47" rx="3" ry="1.8" fill="#F4837D" opacity="0.4"/>
+  <ellipse cx="61" cy="47" rx="3" ry="1.8" fill="#F4837D" opacity="0.4"/>
+
+  <!-- Cap -->
+  <path d="M35 36 C35 20, 42 14, 50 14 C58 14, 65 20, 65 36 Z" fill="url(#acCap)"/>
+  <path d="M32 35 C38 39, 62 39, 68 35 C69 33, 62 32, 50 32 C38 32, 31 33, 32 35 Z" fill="#1244A0"/>
+  <circle cx="50" cy="24" r="3.5" fill="#FFFFFF"/>
+  <path d="M48 24 L49 25 L52 22" stroke="#1E6DEB" stroke-width="1" stroke-linecap="round"/>
+</svg>

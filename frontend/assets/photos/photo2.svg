@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="chrome" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="35%" stop-color="#94A3B8"/>
+      <stop offset="50%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#64748B"/>
+    </linearGradient>
+  </defs>
+  <!-- Modern kitchen sink basin with chrome swan-neck mixer tap -->
+  <rect width="120" height="120" rx="12" fill="#F8FAFC"/>
+  <rect x="15" y="60" width="90" height="50" rx="8" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="2"/>
+  <!-- Chrome Faucet -->
+  <path d="M45 75 L45 35 C45 18, 75 18, 75 35 L75 42" stroke="url(#chrome)" stroke-width="10" stroke-linecap="round" fill="none"/>
+  <rect x="40" y="70" width="10" height="8" rx="2" fill="#475569"/>
+  <!-- Lever handle -->
+  <line x1="45" y1="50" x2="32" y2="44" stroke="url(#chrome)" stroke-width="5" stroke-linecap="round"/>
+  <!-- Water stream sparkle -->
+  <path d="M75 42 L75 75" stroke="#38BDF8" stroke-width="3" stroke-dasharray="4 3" opacity="0.8"/>
+</svg>

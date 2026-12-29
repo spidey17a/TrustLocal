@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
+  <defs>
+    <linearGradient id="pSkin" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FCD3B0"/>
+      <stop offset="100%" stop-color="#EAA676"/>
+    </linearGradient>
+  </defs>
+  <circle cx="40" cy="40" r="40" fill="#FEE2E2"/>
+  <path d="M14 80 C14 62, 22 54, 40 53 C58 54, 66 62, 66 80 Z" fill="#DC2626"/>
+  <path d="M34 53 L40 62 L46 53 Z" fill="#F87171"/>
+  <rect x="35" y="44" width="10" height="11" rx="2" fill="#E89B6A"/>
+  <ellipse cx="27" cy="36" rx="3" ry="5" fill="#EAA676"/>
+  <ellipse cx="53" cy="36" rx="3" ry="5" fill="#EAA676"/>
+  <ellipse cx="40" cy="35" rx="15" ry="16" fill="url(#pSkin)"/>
+  <ellipse cx="34" cy="34" rx="2.2" ry="2.4" fill="#242124"/>
+  <ellipse cx="46" cy="34" rx="2.2" ry="2.4" fill="#242124"/>
+  <circle cx="35" cy="33" r="0.7" fill="#FFFFFF"/>
+  <circle cx="47" cy="33" r="0.7" fill="#FFFFFF"/>
+  <path d="M34 42 Q40 48 46 42" fill="#751A18" stroke="#D27E4B" stroke-width="0.5"/>
+  <path d="M36 43 Q40 46 44 43" fill="#FFFFFF"/>
+  <path d="M27 28 C27 13, 33 8, 40 8 C47 8, 53 13, 53 28 Z" fill="#991B1B"/>
+  <path d="M24 27 C30 31, 50 31, 56 27 C57 25, 50 24, 40 24 C30 24, 23 25, 24 27 Z" fill="#7F1D1D"/>
+</svg>

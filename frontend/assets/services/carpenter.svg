@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="cpSkin" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FCD3B0"/>
+      <stop offset="100%" stop-color="#EAA676"/>
+    </linearGradient>
+    <linearGradient id="cpShirt" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#EA580C"/>
+      <stop offset="100%" stop-color="#C2410C"/>
+    </linearGradient>
+    <linearGradient id="woodGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Wood Plank on right -->
+  <g transform="translate(68, 48) rotate(15)">
+    <rect x="0" y="0" width="10" height="42" rx="2" fill="url(#woodGrad)" stroke="#78350F" stroke-width="0.8"/>
+    <line x1="3" y1="4" x2="3" y2="38" stroke="#FDE68A" stroke-width="0.6" opacity="0.6"/>
+  </g>
+
+  <!-- Body -->
+  <path d="M20 100 C20 76, 30 66, 50 65 C54 64, 66 64, 70 65 C90 66, 100 76, 100 100 Z" fill="url(#cpShirt)"/>
+
+  <!-- Handsaw on left -->
+  <g transform="translate(18, 54) rotate(-20)">
+    <!-- Saw blade -->
+    <polygon points="0,0 20,4 20,12 0,10" fill="#CBD5E1" stroke="#64748B" stroke-width="0.8"/>
+    <!-- Saw handle -->
+    <rect x="-6" y="-2" width="7" height="14" rx="2" fill="#78350F"/>
+    <circle cx="-3" cy="5" r="1.5" fill="#F8FAFC"/>
+  </g>
+  <ellipse cx="22" cy="58" rx="4" ry="4" fill="url(#cpSkin)"/>
+
+  <!-- Neck & Face -->
+  <rect x="54" y="55" width="12" height="12" rx="2" fill="#E89B6A"/>
+  <ellipse cx="45" cy="45" rx="3.5" ry="5.5" fill="#EAA676"/>
+  <ellipse cx="75" cy="45" rx="3.5" ry="5.5" fill="#EAA676"/>
+  <ellipse cx="60" cy="44" rx="17" ry="18" fill="url(#cpSkin)"/>
+
+  <!-- Features -->
+  <path d="M45 40 C45 45, 47 48, 48 48 L48 38 Z" fill="#242124"/>
+  <path d="M75 40 C75 45, 73 48, 72 48 L72 38 Z" fill="#242124"/>
+  <ellipse cx="53" cy="42" rx="2.4" ry="2.6" fill="#242124"/>
+  <ellipse cx="67" cy="42" rx="2.4" ry="2.6" fill="#242124"/>
+  <circle cx="54" cy="41" r="0.8" fill="#FFFFFF"/>
+  <circle cx="68" cy="41" r="0.8" fill="#FFFFFF"/>
+  <!-- Smile -->
+  <path d="M53 51 Q60 58 67 51" fill="#751A18" stroke="#D27E4B" stroke-width="0.6"/>
+  <path d="M55 52 Q60 55 65 52" fill="#FFFFFF"/>
+  <ellipse cx="49" cy="47" rx="3" ry="1.8" fill="#F4837D" opacity="0.4"/>
+  <ellipse cx="71" cy="47" rx="3" ry="1.8" fill="#F4837D" opacity="0.4"/>
+
+  <!-- Carpenter Cap / Beanie -->
+  <path d="M45 36 C45 20, 52 14, 60 14 C68 14, 75 20, 75 36 Z" fill="#C2410C"/>
+  <path d="M42 35 C48 39, 72 39, 78 35 C79 33, 72 32, 60 32 C48 32, 41 33, 42 35 Z" fill="#9A3412"/>
+</svg>
